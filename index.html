@@ -4613,6 +4613,10 @@
     pointer-events: none;
     animation: klSceneLogoIn 0.7s cubic-bezier(0.2,0.7,0.3,1) 0.3s both;
   }
+  /* quiz site: two-line "FUN MUSIC / TRAINING" title in the same chrome style */
+  .kl-quiz-site .kl-chrome-logo { text-align: center; line-height: 1.08; }
+  .kl-quiz-site .kl-splash-logo { font-size: clamp(34px, 9.5vw, 100px); }
+  .kl-quiz-site .kl-scene-logo { font-size: clamp(22px, 4.4vw, 50px); top: 2vh; }
   @keyframes klSceneLogoIn {
     from { opacity: 0; transform: translateX(-50%) scale(1.275); filter: contrast(1.08) blur(6px); }
     to   { opacity: 1; transform: translateX(-50%) scale(1.5);   filter: contrast(1.08) blur(0); }
@@ -8263,7 +8267,10 @@ const KL_QUIZ_SITE = (() => {
     return sessionStorage.getItem('kl_site') === 'quiz';
   } catch (e) { return false; }
 })();
-if (KL_QUIZ_SITE) { document.documentElement.classList.add('kl-quiz-site'); document.title = 'Fun Music Training'; }
+if (KL_QUIZ_SITE) {
+  document.documentElement.classList.add('kl-quiz-site'); document.title = 'Fun Music Training';
+  try { const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m) m.content = 'Fun Music Training'; } catch (e) {}
+}
 // DEV bar + Matt profile are hidden on BOTH sites until unlocked on this device
 // with ?dev=<word> (any case). ?dev=off locks it again. Only a hash is stored.
 const KL_DEV_KEY = 'kl_dev_ok', KL_DEV_HASH = '1457klv';
@@ -20525,7 +20532,7 @@ function klChromeLogoHTML(cls, withSweep, theme, depth) {
   const th = theme || LOGO_THEME;
   const t = KL_LOGO_THEMES[th] || KL_LOGO_THEMES.teal;
   return '<div class="kl-chrome-logo ' + (cls || '') + '" style="background-image:' + t.grad +
-    ';text-shadow:' + klLogoShadow(th, depth) + ';">KANTEON' +
+    ';text-shadow:' + klLogoShadow(th, depth) + ';">' + (KL_QUIZ_SITE ? 'FUN MUSIC<br>TRAINING' : 'KANTEON') +
     (withSweep ? '<span class="kl-splash-sweep"></span>' : '') + '</div>';
 }
 let __klSplashDone = false;
@@ -20773,6 +20780,7 @@ function klMini3D(host, cls, renderW, build) {
 // KANTEON logo: the real Monoton lettering sampled to a pixel mask, each row of
 // lit pixels extruded into a block — a chunky neon-tube 3-D logo.
 function klLogo3D(el) {
+  if (KL_QUIZ_SITE) return;   // quiz site keeps the flat chrome title (the 3-D one spells KANTEON)
   if (!el || !window.THREE || el.querySelector('canvas.kl-logo3d')) return;
   const go = () => {
     if (!el.isConnected) return;
@@ -21212,7 +21220,7 @@ window.klToggleFullscreen = function() {
   // silently doing nothing (the old bug), point the user at the real path.
   if (!canFs) {
     if (klIsStandalone()) { klToast && klToast('📱 You\u2019re already fullscreen.'); return; }
-    klToast && klToast('📱 iPhone blocks fullscreen in the browser. Tap Share → Add to Home Screen, then open Kanteon from the icon.');
+    klToast && klToast('📱 iPhone blocks fullscreen in the browser. Tap Share → Add to Home Screen, then open ' + (KL_QUIZ_SITE ? 'Fun Music Training' : 'Kanteon') + ' from the icon.');
     return;
   }
   const isFs = d.fullscreenElement || d.webkitFullscreenElement;
@@ -25221,7 +25229,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.15b'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.15c'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
