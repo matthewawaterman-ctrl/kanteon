@@ -3441,6 +3441,14 @@
     flex: 0 0 auto; min-width: 70px; text-align: right;
     font-weight: 900; font-size: 20px; color: var(--gold);
   }
+  .kl-quiz-site #mt-world-best, .kl-quiz-site .mt-board-open, .kl-quiz-site #mt-go-entry { display: none !important; }
+  .kl-quiz-go { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); padding: 24px; }
+  .kl-quiz-card { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-width: 520px; }
+  .kl-quiz-icon { font-size: 64px; line-height: 1; }
+  .kl-quiz-name { font-family: var(--font-display); font-size: 34px; letter-spacing: 2px; color: var(--text); }
+  .kl-quiz-what { font-family: var(--font-body); font-size: 18px; color: var(--text2); line-height: 1.35; }
+  .kl-quiz-card .ear-start-btn { min-width: 220px; margin-top: 10px; }
   .mt-board-open {
     margin: 12px auto 0; display: block; cursor: pointer;
     background: rgba(255,255,255,0.06); border: 1px solid rgba(240,192,64,0.4);
@@ -5960,6 +5968,76 @@
     #rb-session .rb-new-plain { display: none; }
   }
   /* ══ RHYTHM BASICS — END ══ */
+  /* ══ PITCH BASICS (rides #rb-session) ══ */
+  .lm-list .mt-tut-card.pb-lm-card { border-color: rgba(143,240,232,0.7) !important; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px), linear-gradient(180deg, #1f6f86 0%, #175a70 47%, #0f4152 53%, #0b3242 100%) !important;
+    box-shadow: inset 2px 2px 0 rgba(160,240,236,0.55), inset -2px -2px 0 rgba(0,16,24,0.6), 5px 5px 0 rgba(0,0,10,0.5) !important; }
+  #rb-session .pb-staff svg, #rb-session .pb-staff-svg { width: auto; max-width: 100%; height: clamp(100px, 22vh, 190px); display: block; }
+  #rb-session .pb-staff .notation-staff-line { stroke: #e9e6dc; stroke-width: 2.2; }
+  #rb-session .pb-staff .notation-stem { stroke-width: 2.6; }
+  #rb-session .pb-staff .notation-notehead, #rb-session .pb-staff .notation-stem { fill: #fff; stroke: #fff; }
+  #rb-session .pb-find-staff { background: rgba(10,9,40,0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0 18px; }
+  #rb-session .pb-find-staff svg { height: clamp(90px, 20vh, 170px); }
+  #rb-session .pb-kbd { width: min(760px, 88vw); }
+  #rb-session .pb-keys { display: block; width: 100%; height: auto; max-height: clamp(120px, 32vh, 230px); touch-action: none; }
+  #rb-session .pb-key { cursor: pointer; }
+  #rb-session .pb-w { fill: #f4f2ea; stroke: #1a1640; stroke-width: 2; }
+  #rb-session .pb-b { fill: #17142f; stroke: #000; stroke-width: 1.5; }
+  #rb-session .pb-w:active { fill: #d9d2ff; } #rb-session .pb-b:active { fill: #4a3f8f; }
+  #rb-session .pb-hl { fill: var(--gold) !important; } #rb-session .pb-ok { fill: #86efac !important; } #rb-session .pb-no { fill: #fca5a5 !important; }
+  #rb-session .pb-ktag { font-family: var(--font-display); font-weight: 900; font-size: 24px; text-anchor: middle; fill: #0d0a22; pointer-events: none; }
+  #rb-session .pb-mc { fill: #9b8fff; pointer-events: none; }
+  #rb-session .pb-letters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(640px, 100%); }
+  #rb-session .pb-letters.pb-l7 { grid-template-columns: repeat(7, 1fr); width: min(900px, 100%); }
+  #rb-session .pb-letters .ear-answer-btn { padding-left: 4px !important; padding-right: 4px !important; }
+  #rb-session .pb-hilo { display: grid; gap: 12px; width: min(820px, 100%); }
+  #rb-session .pb-h2 { grid-template-columns: repeat(2, 1fr); } #rb-session .pb-h3 { grid-template-columns: repeat(3, 1fr); } #rb-session .pb-h4 { grid-template-columns: repeat(2, 1fr); }
+  #rb-session .pb-contour-box { min-height: clamp(70px, 15vh, 110px); width: min(520px, 80vw); display: flex; align-items: center; justify-content: center;
+    background: rgba(10,9,40,0.5); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; color: var(--text2); font-family: var(--font-display); font-weight: 700; letter-spacing: 1px; }
+  #rb-session .pb-contour { height: clamp(64px, 14vh, 100px); width: auto; }
+  #rb-session .pb-contour polyline { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 6 5; }
+  #rb-session .pb-contour circle { fill: #2dd4bf; stroke: #0d0a22; stroke-width: 2; }
+  #rb-session .pb-contour text { font-family: var(--font-display); font-weight: 900; font-size: 15px; text-anchor: middle; fill: #0d0a22; }
+  #rb-session .pb-flip { min-height: clamp(170px, 34vh, 270px); }
+  #rb-session .pb-flip .rb-flip-front .pb-staff-svg { height: clamp(130px, 30vh, 230px); }
+  #rb-session .pb-flip-back .pb-flip-mini svg { height: clamp(90px, 20vh, 160px); }
+  #rb-session .pb-flip-back .rb-flip-name { text-transform: none; }
+  #rb-session .pb-kbd-mini { width: min(300px, 100%); margin-top: 6px; } #rb-session .pb-kbd-mini .pb-keys { max-height: 90px; }
+  #rb-session .pb-new-card .pb-staff svg { height: clamp(64px, 13vh, 100px); }
+  #rb-session .rb-new.pb-many { flex-wrap: nowrap; } #rb-session .rb-new.pb-many .pb-new-card { width: clamp(118px, 15vw, 180px); }
+  #rb-session .rb-new.pb-many .rb-new-plain { display: none; }
+  #rb-session .pb-example .pb-ex-icon { font-size: 40px; line-height: 1.2; }
+  #rb-session .pb-miss-staff svg { height: clamp(56px, 10vh, 80px); }
+  #rb-session .pb-miss-contour svg { height: 52px; width: auto; }
+  /* Pitch Basics pass 2 */
+  #rb-session .pb-gold { color: var(--gold); }
+  #rb-session .pb-n-placed .notation-notehead { fill: var(--gold) !important; stroke: var(--gold) !important; } #rb-session .pb-n-placed .notation-stem { stroke: var(--gold) !important; }
+  #rb-session .pb-n-ok .notation-notehead { fill: #86efac !important; stroke: #86efac !important; } #rb-session .pb-n-ok .notation-stem { stroke: #86efac !important; }
+  #rb-session .pb-n-no .notation-notehead { fill: #fca5a5 !important; stroke: #fca5a5 !important; } #rb-session .pb-n-no .notation-stem { stroke: #fca5a5 !important; }
+  #rb-session .pb-n .notation-notehead { fill: #fff; } #rb-session .pb-n .notation-stem { stroke: #fff; stroke-width: 2.6; } #rb-session .pb-n .ledger { stroke: #e9e6dc; stroke-width: 2.2; }
+  #rb-session .pb-place { background: rgba(10,9,40,0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0 24px; cursor: pointer; touch-action: none; }
+  #rb-session .pb-place svg { height: clamp(150px, 36vh, 270px); }
+  #rb-session .pb-step { background: rgba(10,9,40,0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0 24px; }
+  #rb-session .pb-step svg { height: clamp(120px, 28vh, 220px); }
+  #rb-session .pb-chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; min-height: 44px; }
+  #rb-session .pb-chip-lbl { font-family: var(--font-display); font-weight: 800; letter-spacing: 1.5px; color: var(--text2); font-size: 15px; margin-left: 8px; }
+  #rb-session .pb-chip { min-width: 52px; text-align: center; font-family: var(--font-display); font-weight: 900; font-size: 22px; padding: 4px 10px; border-radius: 10px;
+    border: 2px dashed rgba(255,255,255,0.3); color: var(--text2); }
+  #rb-session .pb-chip.on { border-style: solid; border-color: var(--gold); color: #fff; background: rgba(240,192,64,0.15); }
+  #rb-session .pb-chip.ok { border-color: #86efac; color: #86efac; } #rb-session .pb-chip.no { border-color: #fca5a5; color: #fca5a5; }
+  #rb-session .pb-undo { min-width: 0 !important; }
+  #rb-session .pb-neck-box { width: min(860px, 94vw); }
+  #rb-session .pb-neck { display: block; width: 100%; height: auto; max-height: clamp(150px, 36vh, 260px); touch-action: none; }
+  #rb-session .pb-neck-wood { fill: #5a3a22; stroke: #2a1a0e; stroke-width: 2; }
+  #rb-session .pb-nut { stroke: #f4f2ea; stroke-width: 7; } #rb-session .pb-fret { stroke: #c9c4b0; stroke-width: 3; }
+  #rb-session .pb-string { stroke: #e9e2c8; }
+  #rb-session .pb-inlay { fill: rgba(255,255,255,0.35); }
+  #rb-session .pb-sname, #rb-session .pb-fnum { font-family: var(--font-display); font-weight: 800; font-size: 17px; fill: var(--text2); text-anchor: middle; }
+  #rb-session .pb-cell { fill: transparent; cursor: pointer; } #rb-session .pb-cell:active { fill: rgba(240,192,64,0.3); }
+  #rb-session .pb-gdot { stroke: #0d0a22; stroke-width: 2; } #rb-session .pb-gdot.pb-ok { fill: #86efac; } #rb-session .pb-gdot.pb-no { fill: #fca5a5; }
+  #rb-session .pb-gtag { font-family: var(--font-display); font-weight: 900; font-size: 16px; text-anchor: middle; fill: #0d0a22; pointer-events: none; }
+  #rb-session .pb-gtr-name { font-family: var(--font-display); font-weight: 900; font-size: clamp(40px, 9vh, 72px); color: var(--gold); line-height: 1; text-shadow: 0 3px 12px rgba(0,0,0,0.6); }
+  /* ══ PITCH BASICS — END ══ */
+
   /* ══ ARCADE ↔ LESSON SIZE SYNC (see claude/Kanteon_Mode_Sync_Protocol.md) ══
      Arcade (#mixtape-session) is the reference. Every Lesson drill screen uses
      the SAME clamp() values for the same role. Change a role here + in the
@@ -8165,6 +8243,38 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, serverTimestamp, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+// === SITE SWITCH (Fun Music Training) — START ===
+// One game file, two sites. The quiz site has no Story mode, no sign-in and no
+// database. It turns on by domain (add the domain to KL_QUIZ_HOSTS once it's
+// bought) or anywhere with ?site=quiz (sticks for this tab; ?site=kanteon = off).
+const KL_QUIZ_HOSTS = [];   // e.g. ['funmusictraining.com']
+const KL_QUIZ_SITE = (() => {
+  try {
+    if (KL_QUIZ_HOSTS.includes(location.hostname.replace(/^www\./, ''))) return true;
+    const p = new URLSearchParams(location.search).get('site');
+    if (p === 'quiz') { sessionStorage.setItem('kl_site', 'quiz'); return true; }
+    if (p === 'kanteon') { sessionStorage.removeItem('kl_site'); return false; }
+    return sessionStorage.getItem('kl_site') === 'quiz';
+  } catch (e) { return false; }
+})();
+if (KL_QUIZ_SITE) document.documentElement.classList.add('kl-quiz-site');
+// DEV bar + Matt profile are hidden on BOTH sites until unlocked on this device
+// with ?dev=<word> (any case). ?dev=off locks it again. Only a hash is stored.
+const KL_DEV_KEY = 'kl_dev_ok', KL_DEV_HASH = '1457klv';
+function klHashWord(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) { h ^= w.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+const KL_DEV_UNLOCKED = (() => {
+  try {
+    const u = new URL(location.href), p = u.searchParams.get('dev');
+    if (p !== null) {
+      u.searchParams.delete('dev'); history.replaceState(null, '', u.pathname + u.search + u.hash);   // keep the word out of the address bar
+      if (p.toLowerCase() === 'off') { localStorage.removeItem(KL_DEV_KEY); return false; }
+      if (klHashWord(p.toLowerCase()) === KL_DEV_HASH) { localStorage.setItem(KL_DEV_KEY, KL_DEV_HASH); return true; }
+    }
+    return localStorage.getItem(KL_DEV_KEY) === KL_DEV_HASH;
+  } catch (e) { return false; }
+})();
+// === SITE SWITCH — END ===
+
 const firebaseConfig = {
   apiKey: "AIzaSyCdjpjeRrp0XefjbkQAm-IWENpIN3EDNkA",
   authDomain: "rockear-851d8.firebaseapp.com",
@@ -8174,9 +8284,9 @@ const firebaseConfig = {
   appId: "1:579749309046:web:d4b957e8bd876658498d57"
 };
 
-const fbApp = initializeApp(firebaseConfig);
-const auth = getAuth(fbApp);
-const db = getFirestore(fbApp);
+const fbApp = KL_QUIZ_SITE ? null : initializeApp(firebaseConfig);   // quiz site: Firebase never starts
+const auth = KL_QUIZ_SITE ? null : getAuth(fbApp);
+const db = KL_QUIZ_SITE ? null : getFirestore(fbApp);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    KANTEON — CONTROL PANEL   (safe-to-edit knobs — Matt edits these)
@@ -13986,7 +14096,7 @@ function playStickClick(t, ctx) {
 // If Firestore is unreachable/misconfigured (the repeating 400s), disable it for
 // the session and run on a localStorage mirror instead. The game NEVER depends
 // on the network to boot or play.
-let dbDisabled = false;
+let dbDisabled = KL_QUIZ_SITE;   // quiz site: local-only, always
 const KL_LOCAL_USER_KEY = 'kanteon_user_local';
 function klLoadLocalUser() {
   try { return JSON.parse(localStorage.getItem(KL_LOCAL_USER_KEY) || 'null'); } catch (e) { return null; }
@@ -14044,8 +14154,8 @@ function klRhythmBump(level, dir) {
 // === BPM SPEED-LADDER (rhythm) — END ===
 
 async function saveXp(xpEarned, correct, total, moduleKey, level) {
-  if (!uid) return;
-  const ref = doc(db, 'users', uid);
+  if (!uid && !KL_QUIZ_SITE) return;              // quiz site has no uid — still saves to the local mirror
+  const ref = (uid && db) ? doc(db, 'users', uid) : null;
   const today = new Date().toDateString();
   const newXp = (userData.totalXp || 0) + xpEarned;
   const newLevel = Math.floor(newXp / XP_PER_LEVEL) + 1;
@@ -14409,7 +14519,7 @@ const RB_TIERS = {
   4: 'Dotted quarter & mixed sixteenths',
 };
 const RB_GAMES = [
-  { id: 'flash', icon: '🃏', name: 'Flash Cards',       what: 'Flip a card: see it, hear it, say it.' },
+  { id: 'flash', flip: true, icon: '🃏', name: 'Flash Cards',       what: 'Flip a card: see it, hear it, say it.' },
   { id: 'hear',  icon: '👂', name: 'Hear It, Pick It',  what: 'A rhythm plays over the click. Pick the one you heard.', timing: true },
   { id: 'see',   icon: '👀', name: 'See It, Hear It',   what: 'Read the rhythm, then pick the sound that matches.' },
   { id: 'fill',  icon: '🧩', name: 'Fill the Bar',      what: 'One gap in the bar. Pick the card that makes 4 beats.' },
@@ -14424,7 +14534,12 @@ try { RB.voice = localStorage.getItem('kanteon_rb_voice') === '1'; } catch (e) {
 
 // ── data helpers ──
 function rbCard(id) { return RHYTHM_CARDS.find(c => c.id === id); }
-function rbGame(id) { return RB_GAMES.find(g => g.id === id); }
+function rbGame(id) { return RB_GAMES.find(g => g.id === id) || PB_GAMES.find(g => g.id === id); }
+// Track switch: the same engine runs Rhythm Basics and Pitch Basics (each has its own progress + level ladder).
+function rbTrack() { const g = rbGame(RB.game); return g && g.track === 'pitch' ? 'pitch' : 'rhythm'; }
+function rbTrackName() { return rbTrack() === 'pitch' ? 'Pitch Basics' : 'Rhythm Basics'; }
+function rbProgKey() { return rbTrack() === 'pitch' ? 'pitch_basics' : 'rhythm_basics'; }
+function rbTierText(t) { if (rbTrack() !== 'pitch') return RB_TIERS[t]; const g = rbGame(RB.game); return (g.tiers || PB_TIERS)[t]; }
 function rbBeats(ids) { return ids.reduce((s, id) => s + rbCard(id).beats, 0); }
 function rbEvents(ids) {
   const ev = []; let bp = 0;
@@ -14575,7 +14690,7 @@ function rbPlay(ids, o) {
 }
 
 // ── progress: tiers unlock at >= 80% (shared ladder across the six games) ──
-function rbProg() { if (!userData.moduleProgress) userData.moduleProgress = {}; if (!userData.moduleProgress.rhythm_basics) userData.moduleProgress.rhythm_basics = {}; return userData.moduleProgress.rhythm_basics; }
+function rbProg() { if (!userData.moduleProgress) userData.moduleProgress = {}; const k = rbProgKey(); if (!userData.moduleProgress[k]) userData.moduleProgress[k] = {}; return userData.moduleProgress[k]; }
 function rbUnlocked() { const p = rbProg(); let t = 1; while (t < 4 && p['t' + t] && (p['t' + t].best || 0) >= RB_UNLOCK) t++; return t; }
 // Timing games get the same earned speed ladder as Rhythm Reading (+2 BPM per clean round).
 function rbBpm(game) { const p = rbProg(), r = p.bpm && p.bpm[game]; return (r && r.bpmCeiling) || RB_BPM_BASE; }
@@ -14590,13 +14705,13 @@ function rbQBpm() { const g = rbGame(RB.game); return g && g.timing ? rbBpm(RB.g
 function rbBody() { return document.getElementById('rb-body'); }
 function rbHeader() {
   const g = rbGame(RB.game) || {};
-  document.getElementById('rb-title').textContent = 'RHYTHM BASICS · ' + (g.name || '').toUpperCase();
+  document.getElementById('rb-title').textContent = rbTrackName().toUpperCase() + ' · ' + (g.name || '').toUpperCase();
   const bpmEl = document.getElementById('rb-bpm');
   bpmEl.textContent = g.timing ? '⚡ ' + rbBpm(RB.game) + ' BPM' : '';
   bpmEl.style.display = g.timing ? '' : 'none';
   document.getElementById('rb-voice').textContent = '🗣 COUNT ALOUD: ' + (RB.voice ? 'ON' : 'OFF');
   document.getElementById('rb-voice').setAttribute('aria-pressed', RB.voice ? 'true' : 'false');
-  document.getElementById('rb-voice').style.display = window.speechSynthesis ? '' : 'none';
+  document.getElementById('rb-voice').style.display = window.speechSynthesis && rbTrack() === 'rhythm' ? '' : 'none';
 }
 window.rbToggleVoice = function () {
   RB.voice = !RB.voice; try { localStorage.setItem('kanteon_rb_voice', RB.voice ? '1' : '0'); } catch (e) {}
@@ -14634,11 +14749,12 @@ function rbIntro() {
   for (let t = 1; t <= 4; t++) {
     const lock = t > un, on = t === RB.tier;
     h += '<button type="button" class="rb-tier' + (on ? ' on' : '') + (lock ? ' locked' : '') + '" aria-pressed="' + on + '" onclick="rbPickTier(' + t + ')">' +
-      '<span class="rb-tier-n">' + (lock ? '🔒 ' : on ? '✓ ' : '') + 'LEVEL ' + t + '</span><span class="rb-tier-s">' + (lock ? 'Locked' : RB_TIERS[t]) + '</span></button>';
+      '<span class="rb-tier-n">' + (lock ? '🔒 ' : on ? '✓ ' : '') + 'LEVEL ' + t + '</span><span class="rb-tier-s">' + (lock ? 'Locked' : rbTierText(t)) + '</span></button>';
   }
   h += '</div><div class="rb-tier-msg" id="rb-tier-msg"></div>';
-  h += '<div class="rb-new-title">New on level ' + RB.tier + ' — tap one to hear it</div><div class="rb-new">';
-  RHYTHM_CARDS.filter(c => c.tier === RB.tier).forEach(c => {
+  if (rbTrack() === 'pitch') h += pbIntroNew() + '<div class="rb-new" hidden>';
+  else h += '<div class="rb-new-title">New on level ' + RB.tier + ' — tap one to hear it</div><div class="rb-new">';
+  if (rbTrack() === 'rhythm') RHYTHM_CARDS.filter(c => c.tier === RB.tier).forEach(c => {
     h += '<button type="button" class="rb-new-card" data-snd="1" onclick="rbHearCard(\'' + c.id + '\', this)">' + rbSVG([c.id]) +
       '<span class="rb-new-name">' + c.name + '</span><span class="rb-new-plain">' + c.plain + '</span></button>';
   });
@@ -14647,13 +14763,14 @@ function rbIntro() {
 }
 window.rbHearCard = function (id, btn) { rbPlay([id], { countIn: rbCard(id).beats >= 4 ? 2 : 1, btn: btn }); };
 window.rbPickTier = function (t) {
-  if (t > rbUnlocked()) { rbBuzz(); const m = document.getElementById('rb-tier-msg'); if (m) m.textContent = '🔒 Get ' + RB_UNLOCK + '% on Level ' + (t - 1) + ' in any Rhythm Basics game to open this one.'; return; }
+  if (t > rbUnlocked()) { rbBuzz(); const m = document.getElementById('rb-tier-msg'); if (m) m.textContent = '🔒 Get ' + RB_UNLOCK + '% on Level ' + (t - 1) + ' in any ' + rbTrackName() + ' game to open this one.'; return; }
   RB.tier = t; RB.lastTier[RB.game] = t; rbIntro();
 };
 
 // ── round building ──
 const RB_LADDER = [4, 4, 4, 4, 4, 4, 4, 4];   // full 4/4 bars from Level 1 (Matt, 2026-12-08: a 1-beat chunk after a count-in was more confusing)
 function rbBuildRound() {
+  if (rbTrack() === 'pitch') return pbBuildRound();
   const g = RB.game, tier = RB.tier, pool = rbPool(tier), qs = [];
   if (g === 'flash') {   // flip-only: new-level cards first, then the earlier ones
     rbShuffle(pool.filter(c => c.tier === tier)).concat(rbShuffle(pool.filter(c => c.tier < tier))).slice(0, RB_ROUND)
@@ -14695,7 +14812,7 @@ window.rbStart = function () {
 function rbScoreBar() {
   const n = RB.qs.filter(q => !q.again).length, at = Math.min(n, RB.qs.slice(0, RB.i + 1).filter(q => !q.again).length);
   const acc = RB.scored ? Math.round(100 * RB.correct / RB.scored) + '%' : '—';
-  return '<div class="ear-score-bar rb-score"><span class="ear-score-stat">' + (RB.qs[RB.i] && RB.qs[RB.i].again ? '🔁 BACK AGAIN' : (RB.game === 'flash' ? 'CARD ' : '#') + at + ' / ' + n) + '</span>' +
+  return '<div class="ear-score-bar rb-score"><span class="ear-score-stat">' + (RB.qs[RB.i] && RB.qs[RB.i].again ? '🔁 BACK AGAIN' : (rbGame(RB.game).flip ? 'CARD ' : '#') + at + ' / ' + n) + '</span>' +
     '<span class="ear-score-stat correct">✓ GOT IT <span class="v">' + RB.correct + '</span></span>' +
     '<span class="ear-score-stat wrong">↻ NOT YET <span class="v">' + RB.wrong + '</span></span>' +
     '<span class="ear-score-stat acc">ACC <span class="v">' + acc + '</span></span></div>';
@@ -14703,7 +14820,7 @@ function rbScoreBar() {
 function rbShowQ() {
   rbHush(); RB.answered = false; RB.q = RB.qs[RB.i]; rbBody().classList.remove('rb-answered');
   if (!RB.q) return rbFinish();
-  ({ flash: rbFlashQ, hear: rbHearQ, see: rbSeeQ, fill: rbFillQ, echo: rbEchoQ, block: rbBlockQ })[RB.game]();
+  ({ flash: rbFlashQ, hear: rbHearQ, see: rbSeeQ, fill: rbFillQ, echo: rbEchoQ, block: rbBlockQ, pflash: pbFlashQ, pkey: pbKeyQ, pfind: pbFindQ, philo: pbHiloQ, pplace: pbPlaceQ, pstep: pbStepQ, pecho: pbEchoQ, pguitar: pbGuitarQ })[RB.game]();
 }
 function rbScore(ok, miss) {
   if (!RB.q.again) { RB.scored++; if (ok) RB.correct++; else RB.wrong++; }
@@ -15043,28 +15160,29 @@ window.rbBlockCheck = function () {
 function rbFinish() {
   rbHush(); RB.view = 'end';
   const total = RB.scored || 1, acc = Math.round(100 * RB.correct / total), before = rbUnlocked();
-  const flip = RB.game === 'flash';
+  const flip = !!rbGame(RB.game).flip;
   let speed = null;
   if (!flip) {
     const p = rbProg(), key = 't' + RB.tier, rec = p[key] || (p[key] = { sessions: 0, correct: 0, xp: 0 });
     rec.best = Math.max(rec.best || 0, acc); rec.games = rec.games || {}; rec.games[RB.game] = Math.max(rec.games[RB.game] || 0, acc);
     if (rbGame(RB.game).timing && acc >= RB_UNLOCK) speed = rbBpmBump(RB.game, 1);
     try { klSaveLocalUser(); } catch (e) {}
-    try { saveXp(RB.correct * 10, RB.correct, RB.scored, 'rhythm_basics', key); } catch (e) {}   // same path as the other Lesson modules
+    try { saveXp(RB.correct * 10, RB.correct, RB.scored, rbProgKey(), key); } catch (e) {}   // same path as the other Lesson modules
   }
   const after = rbUnlocked();
   const title = acc >= 95 ? 'Perfect run! 🎉' : acc >= RB_UNLOCK ? 'Locked in! 🎉' : acc >= 60 ? 'Getting there!' : 'Good practice!';
   let h = '<div class="rb-end"><div class="ear-prompt">' + title + '</div>' +
     '<div class="rb-end-stats"><span>✓ ' + RB.correct + ' of ' + RB.scored + '</span><span>' + acc + '%</span>' + (speed ? '<span>⚡ next time: ' + speed + ' BPM</span>' : '') + '</div>';
-  if (after > before) h += '<div class="rb-unlock">🔓 LEVEL ' + after + ' UNLOCKED — ' + RB_TIERS[after] + '</div>';
-  else if (!flip && acc < RB_UNLOCK && RB.tier === before && before < 4) h += '<div class="rb-end-tip">Get ' + RB_UNLOCK + '% to open Level ' + (before + 1) + '. Mistakes are how everyone learns rhythm — go again!</div>';
-  else if (flip) h += '<div class="rb-end-tip">Flip cards are for learning. New levels open from the other Rhythm Basics games.</div>';
+  if (after > before) h += '<div class="rb-unlock">🔓 LEVEL ' + after + ' UNLOCKED — ' + rbTierText(after) + '</div>';
+  else if (!flip && acc < RB_UNLOCK && RB.tier === before && before < 4) h += '<div class="rb-end-tip">Get ' + RB_UNLOCK + '% to open Level ' + (before + 1) + '. Mistakes are how everyone learns ' + (rbTrack() === 'pitch' ? 'notes' : 'rhythm') + ' — go again!</div>';
+  else if (flip) h += '<div class="rb-end-tip">Flip cards are for learning. New levels open from the other ' + rbTrackName() + ' games.</div>';
   h += '<div class="rb-btnrow"><button type="button" class="ear-start-btn rb-again" onclick="rbStart()">↻ PLAY AGAIN</button>' +
     '<button type="button" class="ear-answer-btn rb-back" onclick="rbIntro()">CHANGE LEVEL</button>' +
     '<button type="button" class="ear-answer-btn rb-back" onclick="rbHush();showScreen(\'home\')">ALL LESSONS</button></div>';
   if (RB.misses.length) {
     h += '<div class="rb-miss-title">Your misses — tap ▶ to hear each one</div><div class="rb-misses">';
     RB.misses.forEach((m, k) => {
+      if (m.kind === 'pnote' || m.kind === 'philo' || m.kind === 'pstep' || m.kind === 'pecho') { h += pbMissHTML(m, k); return; }
       if (m.kind === 'card') {
         const c = rbCard(m.card);
         h += '<div class="rb-miss"><button type="button" class="rb-miss-play" data-snd="1" onclick="rbMissPlay(' + k + ',\'a\',this)">▶</button><span class="rb-staff">' + rbSVG([c.id]) + '</span><span class="rb-miss-txt"><b>' + c.name + '</b> · ' + c.beats + (c.beats === 1 ? ' beat' : ' beats') + '</span></div>';
@@ -15082,6 +15200,10 @@ function rbFinish() {
 }
 window.rbMissPlay = function (k, side, btn) {
   const m = RB.misses[k]; if (!m) return;
+  if (m.kind === 'pnote') return pbPlay([pbCard(m.card).midi], btn);
+  if (m.kind === 'philo') return pbPlay(m.notes, btn);
+  if (m.kind === 'pstep') return pbPlay([pbMidiFromPos(m.clef, m.p1), pbMidiFromPos(m.clef, m.p2)], btn);
+  if (m.kind === 'pecho') return pbPlay(m.notes, btn, 0.62);
   const ids = m.kind === 'card' ? [m.card] : (side === 'b' ? m.picked : m.ans);
   if (rbBeats(ids) > 8) return;
   rbPlay(ids, { btn: btn, countIn: rbBeats(ids) >= 4 ? 2 : 1 });
@@ -15095,9 +15217,484 @@ function rbLandingHTML() {
       '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span></div>' +
       '<div class="mt-tut-what">' + g.what + '</div><span class="mt-tut-try lm-go">▶ START</span></button>';
   });
-  return h + '</div><div class="lm-group-title">🎵 ALL SKILLS</div>';
+  return h + '</div>' + pbLandingHTML() + '<div class="lm-group-title">🎵 ALL SKILLS</div>';
 }
 // === RHYTHM BASICS (Lesson) — END ===
+// === PITCH BASICS (Lesson) — START ===
+// Beginner pitch track: same screen, level picker, score bar, misses screen and
+// ≥80% unlock as Rhythm Basics (RB engine, track 'pitch', progress 'pitch_basics').
+// Landmark-first note set (Middle C → C position → full treble staff → bass clef).
+// Pass 1 (2026.12.08b): Note Flash Cards, Name the Key, Find It on the Keys, High or Low?
+// Pass 2 (2026.12.08c): Place the Note, Step/Skip/Same, Echo the Tune, Find It on the Guitar.
+const PITCH_CARDS = [
+  // Level 1 — the landmark: Middle C and its neighbours
+  { id: 'C4',  tier: 1, clef: 'treble', letter: 'C', midi: 60, name: 'Middle C', plain: 'Middle C sits on its own little line below the staff.' },
+  { id: 'D4',  tier: 1, clef: 'treble', letter: 'D', midi: 62, name: 'D', plain: 'D hangs just under the staff, touching the bottom line.' },
+  { id: 'E4',  tier: 1, clef: 'treble', letter: 'E', midi: 64, name: 'E', plain: 'E sits on the bottom line of the staff.' },
+  // Level 2 — the rest of C position
+  { id: 'F4',  tier: 2, clef: 'treble', letter: 'F', midi: 65, name: 'F', plain: 'F is in the first space, right above the bottom line.' },
+  { id: 'G4',  tier: 2, clef: 'treble', letter: 'G', midi: 67, name: 'G', plain: 'G sits on the second line. The treble clef curls around it!' },
+  { id: 'A4',  tier: 2, clef: 'treble', letter: 'A', midi: 69, name: 'A', plain: 'A is in the second space.' },
+  { id: 'B4',  tier: 2, clef: 'treble', letter: 'B', midi: 71, name: 'B', plain: 'B sits on the middle line.' },
+  { id: 'C5',  tier: 2, clef: 'treble', letter: 'C', midi: 72, name: 'C', plain: 'This C is in the third space, one octave above Middle C.' },
+  // Level 3 — the top of the treble staff
+  { id: 'D5',  tier: 3, clef: 'treble', letter: 'D', midi: 74, name: 'D', plain: 'D sits on the fourth line.' },
+  { id: 'E5',  tier: 3, clef: 'treble', letter: 'E', midi: 76, name: 'E', plain: 'E is in the top space.' },
+  { id: 'F5',  tier: 3, clef: 'treble', letter: 'F', midi: 77, name: 'F', plain: 'F sits on the top line.' },
+  { id: 'G5',  tier: 3, clef: 'treble', letter: 'G', midi: 79, name: 'G', plain: 'G sits just on top of the staff.' },
+  // Level 4 — bass clef, C position going down
+  { id: 'C4b', tier: 4, clef: 'bass', letter: 'C', midi: 60, name: 'Middle C', plain: 'Middle C again! In bass clef it sits on its own little line ABOVE the staff.' },
+  { id: 'B3',  tier: 4, clef: 'bass', letter: 'B', midi: 59, name: 'B', plain: 'B sits just on top of the bass staff.' },
+  { id: 'A3',  tier: 4, clef: 'bass', letter: 'A', midi: 57, name: 'A', plain: 'A sits on the top line of the bass staff.' },
+  { id: 'G3',  tier: 4, clef: 'bass', letter: 'G', midi: 55, name: 'G', plain: 'G is in the top space of the bass staff.' },
+  { id: 'F3',  tier: 4, clef: 'bass', letter: 'F', midi: 53, name: 'F', plain: 'F sits on the fourth line. The bass clef\'s two dots hug it!' },
+  // Guitar-only Level 4 — the low strings, read in treble clef below the staff (guitar reads treble an octave up)
+  { id: 'E3g', tier: 4, clef: 'treble', guitarOnly: true, letter: 'E', midi: 52, name: 'Low E', plain: 'Low E hangs under three ledger lines. It\'s your open low E string!' },
+  { id: 'F3g', tier: 4, clef: 'treble', guitarOnly: true, letter: 'F', midi: 53, name: 'F', plain: 'This F sits on the third ledger line below the staff.' },
+  { id: 'G3g', tier: 4, clef: 'treble', guitarOnly: true, letter: 'G', midi: 55, name: 'G', plain: 'This G sits between the second and third ledger lines.' },
+  { id: 'A3g', tier: 4, clef: 'treble', guitarOnly: true, letter: 'A', midi: 57, name: 'A', plain: 'This A sits on the second ledger line below the staff. Open A string!' },
+  { id: 'B3g', tier: 4, clef: 'treble', guitarOnly: true, letter: 'B', midi: 59, name: 'B', plain: 'This B hangs just under Middle C\'s little line.' },
+];
+const PB_TIERS = { 1: 'Middle C, D & E', 2: 'C position: C up to C', 3: 'The whole treble staff', 4: 'Bass clef: C down to F' };
+const PB_KEYS = { 1: [60, 72], 2: [60, 72], 3: [60, 79], 4: [48, 60] };   // piano range shown on each level
+const PB_KEY_TIP = {
+  C: 'On the piano, C is the white key just left of the TWO black keys.',
+  D: 'On the piano, D sits right between the two black keys.',
+  E: 'On the piano, E is just right of the two black keys.',
+  F: 'On the piano, F is just left of the THREE black keys.',
+  G: 'On the piano, G is the first white key inside the three black keys.',
+  A: 'On the piano, A is the second white key inside the three black keys.',
+  B: 'On the piano, B is just right of the three black keys.',
+};
+const PB_GAMES = [
+  { id: 'pflash', track: 'pitch', flip: true, icon: '🃏', name: 'Note Flash Cards',   what: 'Flip a card: see the note, hear it, name it.' },
+  { id: 'pkey',   track: 'pitch', icon: '🎹', name: 'Name the Key',        what: 'A piano key lights up. Tap its letter name.' },
+  { id: 'pfind',  track: 'pitch', icon: '🎯', name: 'Find It on the Keys', what: 'A note sits on the staff. Tap that key on the piano.' },
+  { id: 'philo',  track: 'pitch', ear: true, icon: '↕️', name: 'High or Low?', what: 'Two notes play. Was the second one higher or lower?',
+    tiers: { 1: 'Big jumps', 2: 'Smaller jumps', 3: 'Tiny steps, or the same note', 4: 'Three-note shapes' } },
+  { id: 'pplace',  track: 'pitch', icon: '📍', name: 'Place the Note',      what: 'Put the note on the right line or space.' },
+  { id: 'pstep',   track: 'pitch', icon: '🪜', name: 'Step, Skip or Same',  what: 'See two notes and hear them. Did it step, skip, or stay?' },
+  { id: 'pecho',   track: 'pitch', icon: '🔁', name: 'Echo the Tune',       what: 'Hear a little tune, then play it back on the piano.' },
+  { id: 'pguitar', track: 'pitch', icon: '🎸', name: 'Find It on the Guitar', what: 'Find the note on the guitar neck.',
+    tiers: { 1: 'Middle C, D & E', 2: 'C position', 3: 'High strings: D up to G', 4: 'Low strings: E up to B' } },
+];
+function pbCard(id) { return PITCH_CARDS.find(c => c.id === id); }
+function pbPool(tier) { return tier === 4 ? PITCH_CARDS.filter(c => c.clef === 'bass') : PITCH_CARDS.filter(c => c.clef === 'treble' && c.tier <= tier); }
+function pbStep(midi) { return (Math.floor(midi / 12) - 1) * 7 + [0, 2, 4, 5, 7, 9, 11].indexOf(midi % 12); }
+function pbPos(c) { return pbStep(c.midi) - (c.clef === 'bass' ? 22 : 34); }   // 0 = middle line (B4 treble / D3 bass)
+function pbLetter(m) { return { 0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B' }[m % 12] || '♯/♭'; }
+// pbStaff (staff + one note) lives in the pass-2 block below, on the shared note drawer.
+function pbPlay(midis, btn, step) {
+  rbHush(); const ctx = getAudio(); RB.playing = true;
+  const t0 = ctx.currentTime + 0.06, st = step || 0.72;
+  midis.forEach((m, i) => playTone(midiFreq(m), t0 + i * st, st * 0.92, ctx, 0.55, 'klKeys'));
+  if (btn) btn.classList.add('playing');
+  rbAt(ctx, t0 + midis.length * st, () => { RB.playing = false; if (btn) btn.classList.remove('playing'); });
+}
+window.pbPlay = pbPlay;
+// A tappable piano. marks: [{ m, cls: 'hl'|'ok'|'no', tag }] — colour is always paired with a tag (✓ ✗ ?).
+function pbKeysHTML(lo, hi, marks) {
+  const whites = [], blacks = []; for (let m = lo; m <= hi; m++) ([1, 3, 6, 8, 10].includes(m % 12) ? blacks : whites).push(m);
+  const WW = 46, WH = 176, BW = 28, BH = 108, W = whites.length * WW, mk = m => (marks || []).find(x => x.m === m);
+  let s = '<svg class="pb-keys" viewBox="0 0 ' + W + ' ' + (WH + 4) + '">';
+  whites.forEach((m, i) => { const k = mk(m);
+    s += '<rect class="pb-key pb-w' + (k ? ' pb-' + k.cls : '') + '" data-m="' + m + '" x="' + (i * WW + 1.5) + '" y="1.5" width="' + (WW - 3) + '" height="' + WH + '" rx="6"/>';
+    if (k && k.tag) s += '<text class="pb-ktag" x="' + (i * WW + WW / 2) + '" y="' + (WH - 16) + '">' + k.tag + '</text>';
+    if (m === 60) s += '<circle class="pb-mc" cx="' + (i * WW + WW / 2) + '" cy="' + (WH - 46) + '" r="4"/>';    // Middle C landmark dot
+  });
+  blacks.forEach(m => { const i = whites.indexOf(m - 1), k = mk(m);
+    s += '<rect class="pb-key pb-b' + (k ? ' pb-' + k.cls : '') + '" data-m="' + m + '" x="' + ((i + 1) * WW - BW / 2) + '" y="1.5" width="' + BW + '" height="' + BH + '" rx="4"/>'; });
+  return s + '</svg>';
+}
+function pbBindKeys(fn) {
+  const k = document.getElementById('pb-kbd'); if (!k) return;
+  k.addEventListener('pointerdown', e => { const r = e.target.closest('.pb-key'); if (!r) return; e.preventDefault(); const m = +r.dataset.m; pbPlay([m], null, 0.6); if (fn) fn(m); });
+}
+function pbKbd(marks, fn) { const [lo, hi] = PB_KEYS[RB.tier]; const el = document.getElementById('pb-kbd'); if (!el) return; el.innerHTML = pbKeysHTML(lo, hi, marks); }
+
+// ── round building (called by rbBuildRound for pitch games) ──
+function pbBuildRound() {
+  const g = RB.game, tier = RB.tier, pool = pbPool(tier), qs = [];
+  if (g === 'pplace' || g === 'pstep' || g === 'pecho' || g === 'pguitar') return pbBuildRound2(g, tier);
+  if (g === 'pflash') {
+    rbShuffle(pool.filter(c => c.tier === tier || tier === 4)).concat(rbShuffle(pool.filter(c => c.tier < tier && tier < 4))).slice(0, RB_ROUND)
+      .forEach(c => qs.push({ card: c.id }));
+  } else if (g === 'pkey' || g === 'pfind') {
+    let last = null;
+    for (let i = 0; i < RB_ROUND; i++) { let c; for (let t = 0; t < 12; t++) { c = rbWeighted(pool, tier === 4 ? 4 : tier); if (c.id !== last) break; } last = c.id; qs.push({ card: c.id }); }
+  } else if (g === 'philo') {
+    for (let i = 0; i < RB_ROUND; i++) qs.push(pbHiloMake(tier));
+  }
+  return qs;
+}
+function pbHiloMake(tier) {
+  const rnd = (a, b) => a + rbRand(b - a + 1);
+  if (tier === 4) {
+    const shape = rbPick(['upup', 'downdown', 'updown', 'downup']), a = rnd(62, 72), s1 = rnd(2, 5), s2 = rnd(2, 5);
+    const d1 = shape[0] === 'u' ? s1 : -s1, d2 = (shape === 'upup' || shape === 'downup') ? s2 : -s2;
+    return { notes: [a, a + d1, a + d1 + d2], ans: shape, opts: ['upup', 'downdown', 'updown', 'downup'] };
+  }
+  const span = tier === 1 ? [7, 12] : tier === 2 ? [3, 6] : [1, 2];
+  let d = rnd(span[0], span[1]); if (tier === 3 && Math.random() < 0.25) d = 0;
+  const up = Math.random() < 0.5, a = up ? rnd(55, 70) : rnd(64, 79), b = a + (up ? d : -d);
+  return { notes: [a, b], ans: d === 0 ? 'same' : (b > a ? 'higher' : 'lower'), opts: tier === 3 ? ['higher', 'lower', 'same'] : ['higher', 'lower'] };
+}
+const PB_HILO_LBL = { higher: '⬆ HIGHER', lower: '⬇ LOWER', same: '➡ SAME', upup: '⬆⬆ UP, UP', downdown: '⬇⬇ DOWN, DOWN', updown: '⬆⬇ UP, THEN DOWN', downup: '⬇⬆ DOWN, THEN UP' };
+const PB_HILO_SAY = { higher: 'went higher', lower: 'went lower', same: 'stayed the same', upup: 'went up, then up again', downdown: 'went down, then down again', updown: 'went up, then down', downup: 'went down, then up' };
+
+// 1 · NOTE FLASH CARDS (flip only)
+function pbFlashQ() {
+  const c = pbCard(RB.q.card);
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">What note is this? Say it, then flip.</div>' +
+    '<button type="button" class="rb-flip pb-flip" id="rb-flip" data-snd="1" onclick="pbFlip()"><div class="rb-flip-front rb-staff pb-staff">' + pbStaff(c) + '<span class="rb-flip-hint">TAP TO FLIP ↻</span></div></button>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+}
+window.pbFlip = function () {
+  const c = pbCard(RB.q.card), el = document.getElementById('rb-flip');
+  if (!el) return;
+  if (el.classList.contains('flipped')) { pbPlay([c.midi]); return; }
+  el.classList.add('flipped');
+  const [lo, hi] = PB_KEYS[RB.tier];
+  el.innerHTML = '<div class="rb-flip-back pb-flip-back"><div class="rb-staff pb-staff pb-flip-mini">' + pbStaff(c) + '</div><div class="rb-flip-info">' +
+    '<div class="rb-flip-name">' + c.name + '</div>' +
+    '<div class="rb-flip-plain">' + c.plain + '</div><div class="pb-kbd pb-kbd-mini">' + pbKeysHTML(lo, hi, [{ m: c.midi, cls: 'hl', tag: c.letter }]) + '</div></div></div>';
+  pbPlay([c.midi]);
+  const fb = document.getElementById('rb-fb');
+  fb.innerHTML = '<div class="rb-self">Did you know it?</div><div class="rb-self-btns">' +
+    '<button type="button" class="ear-answer-btn rb-self-yes" data-snd="1" onclick="pbFlipGrade(true)">✓ I KNEW IT</button>' +
+    '<button type="button" class="ear-answer-btn rb-self-no" data-snd="1" onclick="pbFlipGrade(false)">↻ NOT YET</button></div>';
+  fb.classList.add('show');
+};
+window.pbFlipGrade = function (ok) {
+  if (RB.answered) return; RB.answered = true;
+  const c = pbCard(RB.q.card);
+  rbScore(ok, ok ? null : { kind: 'pnote', card: c.id });
+  if (!ok && !RB.q.again) RB.qs.splice(Math.min(RB.qs.length, RB.i + 3), 0, { card: c.id, again: true });   // comes back later
+  rbNext();
+};
+
+// 2 · NAME THE KEY
+function pbKeyQ() {
+  const q = RB.q, c = pbCard(q.card), [lo, hi] = PB_KEYS[RB.tier];
+  q.opts = RB.tier === 1 ? ['C', 'D', 'E'] : 'CDEFGAB'.split('');
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">Which key is lit up?</div>' +
+    '<div class="pb-kbd" id="pb-kbd">' + pbKeysHTML(lo, hi, [{ m: c.midi, cls: 'hl', tag: '?' }]) + '</div>' +
+    '<button type="button" class="ear-hear-btn rb-hear" data-snd="1" onclick="pbPlay([' + c.midi + '],this)">▶ HEAR IT</button>' +
+    '<div class="ear-answer-grid rb-grid pb-letters' + (q.opts.length > 3 ? ' pb-l7' : '') + '">' +
+    q.opts.map((L, k) => '<button type="button" class="ear-answer-btn rb-ans" data-snd="1" onclick="pbKeyAns(' + k + ')">' + L + '</button>').join('') + '</div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  pbBindKeys(null);
+  rbLater(() => pbPlay([c.midi]), 250);
+}
+window.pbKeyAns = function (k) {
+  if (RB.answered) return; RB.answered = true;
+  const q = RB.q, c = pbCard(q.card), ok = q.opts[k] === c.letter;
+  document.querySelectorAll('#rb-body .rb-ans').forEach((b, j) => {
+    b.disabled = true;
+    if (q.opts[j] === c.letter) { b.classList.add('rb-right'); b.innerHTML = '✓ ' + b.innerHTML; }
+    else if (j === k) { b.classList.add('rb-wrong'); b.innerHTML = '✗ ' + b.innerHTML; }
+  });
+  pbKbd([{ m: c.midi, cls: 'ok', tag: '✓' + c.letter }]);
+  rbScore(ok, ok ? null : { kind: 'pnote', card: c.id, picked: 'you said ' + q.opts[k] });
+  rbFeedback(ok, ok ? 'Yes, that\'s ' + c.letter + '!' : 'That one is ' + c.letter + '.', PB_KEY_TIP[c.letter]);
+};
+
+// 3 · FIND IT ON THE KEYS
+function pbFindQ() {
+  const c = pbCard(RB.q.card), [lo, hi] = PB_KEYS[RB.tier];
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">Tap this note on the piano.</div>' +
+    '<div class="rb-staff pb-staff pb-find-staff">' + pbStaff(c) + '</div>' +
+    '<div class="pb-kbd" id="pb-kbd">' + pbKeysHTML(lo, hi) + '</div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  pbBindKeys(m => pbFindAns(m));
+}
+function pbFindAns(m) {
+  if (RB.answered) return; RB.answered = true;
+  const c = pbCard(RB.q.card), ok = m === c.midi, sameLetter = !ok && pbLetter(m) === c.letter;
+  pbKbd([{ m: c.midi, cls: 'ok', tag: '✓' }].concat(ok ? [] : [{ m: m, cls: 'no', tag: '✗' }]));
+  rbScore(ok, ok ? null : { kind: 'pnote', card: c.id, picked: 'you tapped ' + pbLetter(m) });
+  let title, why;
+  if (ok) { title = 'Yes, that\'s ' + c.name + '!'; why = c.plain; }
+  else if (sameLetter) { title = 'Right letter, other ' + c.letter + '!'; why = c.plain + ' The ✓ key is the one that matches.'; }
+  else { title = 'That note is ' + c.name + '.'; why = c.plain + ' ' + PB_KEY_TIP[c.letter]; }
+  rbFeedback(ok, title, why);
+}
+
+// 4 · HIGH OR LOW? (pure ear — a higher sound sits higher on the page)
+function pbContourSVG(notes, ans) {
+  const lo = Math.min.apply(null, notes) - 2, hi = Math.max.apply(null, notes) + 2, W = 60 + notes.length * 90, H = 96;
+  const y = m => H - 12 - (m - lo) / Math.max(1, hi - lo) * (H - 24), x = i => 50 + i * 90;
+  let s = '<svg class="pb-contour" viewBox="0 0 ' + W + ' ' + H + '"><polyline points="' + notes.map((m, i) => x(i) + ',' + y(m)).join(' ') + '" />';
+  notes.forEach((m, i) => { s += '<circle cx="' + x(i) + '" cy="' + y(m) + '" r="13"/><text x="' + x(i) + '" y="' + (y(m) + 5) + '">' + (i + 1) + '</text>'; });
+  return s + '</svg>';
+}
+function pbHiloQ() {
+  const q = RB.q, tier = RB.tier;
+  const prompt = tier === 4 ? 'Which shape did the three notes make?' : tier === 3 ? 'Was the second note higher, lower, or the same?' : 'Was the second note higher or lower?';
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">' + prompt + '</div>' +
+    '<button type="button" class="ear-hear-btn rb-hear" data-snd="1" onclick="pbPlay(RB_Q().notes,this)">▶ HEAR IT AGAIN</button>' +
+    '<div class="pb-contour-box" id="pb-contour"><span>👂 Listen first, then pick</span></div>' +
+    '<div class="ear-answer-grid rb-grid pb-hilo pb-h' + q.opts.length + '">' +
+    q.opts.map((o, k) => '<button type="button" class="ear-answer-btn rb-ans" data-snd="1" onclick="pbHiloAns(' + k + ')">' + PB_HILO_LBL[o] + '</button>').join('') + '</div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  rbLater(() => pbPlay(q.notes, document.querySelector('#rb-body .rb-hear')), 300);
+}
+window.pbHiloAns = function (k) {
+  if (RB.answered) return; RB.answered = true;
+  const q = RB.q, ok = q.opts[k] === q.ans;
+  document.querySelectorAll('#rb-body .rb-ans').forEach((b, j) => {
+    b.disabled = true;
+    if (q.opts[j] === q.ans) { b.classList.add('rb-right'); b.innerHTML = '✓ ' + b.innerHTML; }
+    else if (j === k) { b.classList.add('rb-wrong'); b.innerHTML = '✗ ' + b.innerHTML; }
+  });
+  document.getElementById('pb-contour').innerHTML = pbContourSVG(q.notes, q.ans);
+  rbScore(ok, ok ? null : { kind: 'philo', notes: q.notes, ans: q.ans, picked: q.opts[k] });
+  rbFeedback(ok, ok ? rbPick(RB_OK) : 'Listen again: it ' + PB_HILO_SAY[q.ans] + '.',
+    'Higher sounds sit higher on the page, and lower sounds sit lower. The dots show how these notes moved.');
+};
+
+// intro: "new on this level" cards for the pitch track
+function pbIntroNew() {
+  const g = rbGame(RB.game);
+  if (g.ear) {
+    return '<div class="rb-new-title">Level ' + RB.tier + ': ' + g.tiers[RB.tier] + '. Tap to hear an example.</div><div class="rb-new">' +
+      '<button type="button" class="rb-new-card pb-example" data-snd="1" onclick="pbPlay(pbHiloMake(' + RB.tier + ').notes,this)"><span class="pb-ex-icon">↕️</span><span class="rb-new-name">▶ Example</span><span class="rb-new-plain">Every example is new. Tap again for another.</span></button></div>';
+  }
+  const cards = RB.game === 'pguitar' ? pbGtrPool(RB.tier).filter(c => c.tier === RB.tier) : RB.tier === 4 ? PITCH_CARDS.filter(c => c.tier === 4 && !c.guitarOnly) : PITCH_CARDS.filter(c => c.tier === RB.tier && !c.guitarOnly);
+  return '<div class="rb-new-title">New on level ' + RB.tier + ': tap one to hear it</div><div class="rb-new' + (cards.length > 3 ? ' pb-many' : '') + '">' +
+    cards.map(c => '<button type="button" class="rb-new-card pb-new-card" data-snd="1" onclick="pbPlay([' + c.midi + '],this)"><span class="rb-staff pb-staff">' + pbStaff(c) + '</span><span class="rb-new-name">' + c.name + '</span><span class="rb-new-plain">' + c.plain + '</span></button>').join('') + '</div>';
+}
+window.pbHiloMake = pbHiloMake;
+// misses screen rows for pitch
+function pbMissHTML(m, k) {
+  if (m.kind === 'pstep') return '<div class="rb-miss"><button type="button" class="rb-miss-play" data-snd="1" onclick="rbMissPlay(' + k + ',\'a\',this)">▶</button><span class="rb-staff pb-staff pb-miss-staff">' + pbStaff2(m.clef, m.p1, m.p2) + '</span><span class="rb-miss-txt">It was a <b>' + m.ans + '</b><br><i>you picked ' + m.picked + '</i></span></div>';
+  if (m.kind === 'pecho') return '<div class="rb-miss"><button type="button" class="rb-miss-play" data-snd="1" onclick="rbMissPlay(' + k + ',\'a\',this)">▶</button><span class="rb-miss-txt">Tune: <b>' + m.notes.map(pbLetter).join(' ') + '</b><br><i>you played ' + m.played.map(pbLetter).join(' ') + '</i></span></div>';
+  if (m.kind === 'pnote') {
+    const c = pbCard(m.card);
+    return '<div class="rb-miss"><button type="button" class="rb-miss-play" data-snd="1" onclick="rbMissPlay(' + k + ',\'a\',this)">▶</button><span class="rb-staff pb-staff pb-miss-staff">' + pbStaff(c) + '</span><span class="rb-miss-txt"><b>' + c.name + '</b>' + (m.picked ? '<br><i>' + m.picked + '</i>' : '') + '</span></div>';
+  }
+  return '<div class="rb-miss"><button type="button" class="rb-miss-play" data-snd="1" onclick="rbMissPlay(' + k + ',\'a\',this)">▶</button><span class="pb-miss-contour">' + pbContourSVG(m.notes, m.ans) + '</span><span class="rb-miss-txt">It <b>' + PB_HILO_SAY[m.ans] + '</b><br><i>you picked ' + PB_HILO_LBL[m.picked].replace(/^[⬆⬇➡]+ /, '').toLowerCase() + '</i></span></div>';
+}
+// Lesson landing: the Pitch Basics group
+function pbLandingHTML() {
+  let h = '<div class="lm-group-title">🎹 PITCH BASICS <span>· new to reading notes? start here</span></div><div class="mt-tut-list lm-list rb-list">';
+  PB_GAMES.forEach((g, k) => {
+    h += '<button type="button" class="mt-tut-card lm-card pb-lm-card" onclick="rbOpen(\'' + g.id + '\')">' +
+      '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span></div>' +
+      '<div class="mt-tut-what">' + g.what + '</div><span class="mt-tut-try lm-go">▶ START</span></button>';
+  });
+  return h + '</div>';
+}
+// ── PITCH BASICS pass 2 (2026.12.08c): Place the Note, Step/Skip/Same, Echo the Tune, Find It on the Guitar ──
+// Staff drawing: the Read the Staff clef/staff, with our own noteheads so a staff can hold 0, 1 or 2 notes.
+function pbMidiFromPos(clef, pos) { const step = pos + (clef === 'bass' ? 22 : 34); const oct = Math.floor(step / 7), idx = ((step % 7) + 7) % 7; return (oct + 1) * 12 + [0, 2, 4, 5, 7, 9, 11][idx]; }
+function pbStaffBase(clef, positions) {
+  const svg = renderClefSVG(clef, { staffPos: 0 }, false);
+  svg.querySelectorAll('.notation-notehead, .notation-stem, .ledger, .notation-accidental').forEach(e => e.remove());
+  svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('class', 'pb-staff-svg');
+  let top = 30, bot = 170;
+  (positions || []).forEach(p => { const y = 100 - p * 8; if (p < 0) { top = Math.min(top, y - 62); bot = Math.max(bot, y + 16); } else { top = Math.min(top, y - 16); bot = Math.max(bot, y + 62); } });
+  svg.setAttribute('viewBox', '0 ' + top + ' 320 ' + (bot - top));
+  return svg;
+}
+function pbDrawNote(parent, x, pos, cls) {
+  const g = svgEl('g', { class: 'pb-n ' + (cls || '') }, parent), y = 100 - pos * 8;
+  drawLedgers(g, x, 100, pos, 16, 11.2);
+  svgEl('ellipse', { cx: x, cy: y, rx: 11.2, ry: 8.8, class: 'notation-notehead', transform: 'rotate(-20 ' + x + ' ' + y + ')' }, g);
+  const up = pos < 0, sx = up ? x + 10 : x - 10;
+  svgEl('line', { x1: sx, y1: y, x2: sx, y2: up ? y - 56 : y + 56, class: 'notation-stem' }, g);
+  return g;
+}
+function pbStaff(c) { const svg = pbStaffBase(c.clef, [pbPos(c)]); pbDrawNote(svg, 204, pbPos(c)); return svg.outerHTML; }
+function pbStaff2(clef, p1, p2, cls2) { const svg = pbStaffBase(clef, [p1, p2]); pbDrawNote(svg, 150, p1); pbDrawNote(svg, 250, p2, cls2); return svg.outerHTML; }
+
+// Guitar, first position, WRITTEN pitch (guitar reads treble clef an octave up: Middle C = A string, 3rd fret).
+const PB_GTR = [{ n: 'E', o: 76, label: 'high E' }, { n: 'B', o: 71, label: 'B' }, { n: 'G', o: 67, label: 'G' }, { n: 'D', o: 62, label: 'D' }, { n: 'A', o: 57, label: 'A' }, { n: 'E', o: 52, label: 'low E' }];
+const PB_GTR_FRETS = 4;
+function pbGtrSpots(midi) { const out = []; PB_GTR.forEach((s, i) => { const f = midi - s.o; if (f >= 0 && f <= PB_GTR_FRETS) out.push({ s: i, f: f }); }); return out; }
+function pbGtrSay(spot) { const s = PB_GTR[spot.s]; return s.label + ' string, ' + (spot.f === 0 ? 'open (no fingers)' : ['', '1st', '2nd', '3rd', '4th'][spot.f] + ' fret'); }
+function pbGtrPlay(writtenMidi) { rbHush(); const ctx = getAudio(); playTone(midiFreq(writtenMidi - 12), ctx.currentTime + 0.04, 0.9, ctx, 0.6, 'klGuitar'); }
+function pbNeckHTML(marks) {
+  const X0 = 64, FW = 150, Y0 = 24, SG = 30, W = X0 + FW * PB_GTR_FRETS + 50, H = Y0 + SG * 5 + 44;
+  const cx = f => f === 0 ? X0 / 2 : X0 + (f - 0.5) * FW, cy = s => Y0 + s * SG;
+  let h = '<svg class="pb-neck" viewBox="0 0 ' + W + ' ' + H + '"><rect class="pb-neck-wood" x="' + X0 + '" y="' + (Y0 - 14) + '" width="' + (FW * PB_GTR_FRETS) + '" height="' + (SG * 5 + 28) + '" rx="4"/>';
+  h += '<circle class="pb-inlay" cx="' + cx(3) + '" cy="' + (Y0 + SG * 2.5) + '" r="8"/>';
+  for (let f = 0; f <= PB_GTR_FRETS; f++) h += '<line class="' + (f ? 'pb-fret' : 'pb-nut') + '" x1="' + (X0 + f * FW) + '" y1="' + (Y0 - 14) + '" x2="' + (X0 + f * FW) + '" y2="' + (Y0 + SG * 5 + 14) + '"/>';
+  PB_GTR.forEach((s, i) => { h += '<line class="pb-string" style="stroke-width:' + (1.4 + i * 0.45) + '" x1="6" y1="' + cy(i) + '" x2="' + (X0 + FW * PB_GTR_FRETS) + '" y2="' + cy(i) + '"/><text class="pb-sname" x="' + (W - 22) + '" y="' + (cy(i) + 6) + '">' + s.n + '</text>'; });
+  for (let f = 0; f <= PB_GTR_FRETS; f++) h += '<text class="pb-fnum" x="' + cx(f) + '" y="' + (H - 6) + '">' + (f ? f : 'open') + '</text>';
+  (marks || []).forEach(m => { h += '<circle class="pb-gdot pb-' + m.cls + '" cx="' + cx(m.f) + '" cy="' + cy(m.s) + '" r="13"/>' + (m.tag ? '<text class="pb-gtag" x="' + cx(m.f) + '" y="' + (cy(m.s) + 6) + '">' + m.tag + '</text>' : ''); });
+  for (let i = 0; i < 6; i++) for (let f = 0; f <= PB_GTR_FRETS; f++) h += '<rect class="pb-cell" data-s="' + i + '" data-f="' + f + '" x="' + (f ? X0 + (f - 1) * FW : 0) + '" y="' + (cy(i) - SG / 2) + '" width="' + (f ? FW : X0) + '" height="' + SG + '"/>';
+  return h + '</svg>';
+}
+function pbGtrPool(tier) { return tier === 4 ? PITCH_CARDS.filter(c => c.guitarOnly) : PITCH_CARDS.filter(c => c.clef === 'treble' && !c.guitarOnly && c.tier <= tier); }
+
+// round building for pass-2 games
+function pbBuildRound2(g, tier) {
+  const qs = [], rnd = (a, b) => a + rbRand(b - a + 1);
+  if (g === 'pplace') {
+    const pool = pbPool(tier); let last = null;
+    for (let i = 0; i < RB_ROUND; i++) { let c; for (let t = 0; t < 12; t++) { c = rbWeighted(pool, tier); if (c.id !== last) break; } last = c.id; qs.push({ card: c.id }); }
+  } else if (g === 'pstep') {
+    const pool = pbPool(tier), clef = tier === 4 ? 'bass' : 'treble', ps = pool.map(pbPos), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+    for (let i = 0; i < RB_ROUND; i++) {
+      let kind = rbPick(tier === 1 ? ['step', 'step', 'skip', 'same'] : ['step', 'step', 'skip', 'skip', 'same']), p1, p2;
+      for (let t = 0; t < 40; t++) { p1 = rnd(lo, hi); const d = kind === 'same' ? 0 : (kind === 'step' ? 1 : 2) * (Math.random() < 0.5 ? 1 : -1); p2 = p1 + d; if (p2 >= lo && p2 <= hi) break; }
+      if (p2 < lo || p2 > hi) { kind = 'same'; p2 = p1; }
+      qs.push({ clef: clef, p1: p1, p2: p2, ans: kind, opts: ['step', 'skip', 'same'] });
+    }
+  } else if (g === 'pecho') {
+    const pool = pbPool(tier).slice().sort((a, b) => a.midi - b.midi), ms = pool.map(c => c.midi);
+    for (let i = 0; i < RB_ROUND; i++) {
+      const len = tier === 1 && i < 4 ? 2 : 3; let k = rbRand(ms.length); const notes = [ms[k]];
+      while (notes.length < len) { let nk; for (let t = 0; t < 20; t++) { nk = k + rbPick([-2, -1, 1, 1, 2, -1, 0]); if (nk >= 0 && nk < ms.length && nk !== k) break; } if (nk < 0 || nk >= ms.length) nk = k; k = nk; notes.push(ms[k]); }
+      qs.push({ notes: notes, played: [], tries: 0 });
+    }
+  } else if (g === 'pguitar') {
+    const pool = pbGtrPool(tier); let last = null;
+    for (let i = 0; i < RB_ROUND; i++) { let c; for (let t = 0; t < 12; t++) { c = rbWeighted(pool, tier); if (c.id !== last) break; } last = c.id; qs.push({ card: c.id, mode: i % 2 ? 'name' : 'staff' }); }
+  }
+  return qs;
+}
+
+// 5 · PLACE THE NOTE — tap a line or space (tap again to move it), then CHECK
+function pbPlaceRange(tier) { return tier === 1 ? [-7, -2] : tier === 2 ? [-7, 2] : tier === 3 ? [-7, 6] : [-2, 7]; }
+function pbPlaceQ() {
+  const q = RB.q, c = pbCard(q.card), clef = c.clef, [lo, hi] = pbPlaceRange(RB.tier);
+  q.placed = null;
+  const svg = pbStaffBase(clef, [lo, hi]);
+  svgEl('g', { id: 'pb-place-g' }, svg);
+  const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+  svgEl('rect', { id: 'pb-place-hit', x: 0, y: vb[1], width: 320, height: vb[3], fill: 'transparent' }, svg);
+  const what = c.name === 'Middle C' ? 'Middle C' : ('AEF'.includes(c.letter) ? 'an ' : 'a ') + c.letter;
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">Put <b class="pb-gold">' + what + '</b> on the staff.</div>' +
+    '<div class="rb-staff pb-staff pb-place" id="pb-place">' + svg.outerHTML + '</div>' +
+    '<div class="rb-blockmsg" id="rb-blockmsg">Tap a line or a space. Tap again to move it.</div>' +
+    '<div class="rb-btnrow"><button type="button" class="ear-answer-btn rb-check" id="pb-place-check" data-snd="1" disabled onclick="pbPlaceCheck()">CHECK ✓</button></div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  const hit = document.querySelector('#pb-place svg');
+  hit.addEventListener('pointerdown', e => {
+    if (RB.answered) return; e.preventDefault();
+    const pt = hit.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const sp = pt.matrixTransform(hit.getScreenCTM().inverse());
+    const pos = Math.max(lo, Math.min(hi, Math.round((100 - sp.y) / 8)));
+    q.placed = pos; pbPlaceDraw(clef, pos, 'pb-n-placed');
+    pbPlay([pbMidiFromPos(clef, pos)], null, 0.6);
+    document.getElementById('pb-place-check').disabled = false;
+  });
+}
+function pbPlaceDraw(clef, pos, cls, pos2, cls2) {
+  const g = document.getElementById('pb-place-g'); if (!g) return; g.innerHTML = '';
+  pbDrawNote(g, pos2 != null ? 165 : 204, pos, cls);
+  if (pos2 != null) pbDrawNote(g, 250, pos2, cls2);
+}
+window.pbPlaceCheck = function () {
+  const q = RB.q, c = pbCard(q.card); if (RB.answered || q.placed == null) return; RB.answered = true;
+  const target = pbPos(c), placedMidi = pbMidiFromPos(c.clef, q.placed);
+  const ok = c.name === 'Middle C' ? q.placed === target : pbLetter(placedMidi) === c.letter;
+  document.getElementById('pb-place-check').style.display = 'none'; document.getElementById('rb-blockmsg').textContent = '';
+  if (ok) pbPlaceDraw(c.clef, q.placed, 'pb-n-ok'); else pbPlaceDraw(c.clef, q.placed, 'pb-n-no', target, 'pb-n-ok');
+  rbScore(ok, ok ? null : { kind: 'pnote', card: c.id, picked: 'you placed ' + pbLetter(placedMidi) });
+  rbFeedback(ok, ok ? 'Yes! That\'s ' + c.letter + '.' : 'Not quite. The green note is ' + c.name + '.', (ok ? '' : 'Yours (✗) is ' + pbLetter(placedMidi) + '. ') + c.plain);
+};
+
+// 6 · STEP, SKIP OR SAME — see two notes, hear them, name the move
+const PB_STEP_LBL = { step: '↗ STEP', skip: '⤴ SKIP', same: '➡ SAME' };
+function pbStepQ() {
+  const q = RB.q;
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">Is it a step, a skip, or the same note?</div>' +
+    '<div class="rb-staff pb-staff pb-step">' + pbStaff2(q.clef, q.p1, q.p2) + '</div>' +
+    '<button type="button" class="ear-hear-btn rb-hear" data-snd="1" onclick="pbPlay([pbMidiFromPos(RB_Q().clef, RB_Q().p1), pbMidiFromPos(RB_Q().clef, RB_Q().p2)], this)">▶ HEAR THEM</button>' +
+    '<div class="ear-answer-grid rb-grid pb-hilo pb-h3">' + q.opts.map((o, k) => '<button type="button" class="ear-answer-btn rb-ans" data-snd="1" onclick="pbStepAns(' + k + ')">' + PB_STEP_LBL[o] + '</button>').join('') + '</div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  rbLater(() => pbPlay([pbMidiFromPos(q.clef, q.p1), pbMidiFromPos(q.clef, q.p2)], document.querySelector('#rb-body .rb-hear')), 300);
+}
+window.pbMidiFromPos = pbMidiFromPos;
+window.pbStepAns = function (k) {
+  if (RB.answered) return; RB.answered = true;
+  const q = RB.q, ok = q.opts[k] === q.ans;
+  document.querySelectorAll('#rb-body .rb-ans').forEach((b, j) => { b.disabled = true;
+    if (q.opts[j] === q.ans) { b.classList.add('rb-right'); b.innerHTML = '✓ ' + b.innerHTML; } else if (j === k) { b.classList.add('rb-wrong'); b.innerHTML = '✗ ' + b.innerHTML; } });
+  const why = { step: 'A step goes to the very next line or space, like walking up one stair.', skip: 'A skip jumps over one: line to line, or space to space.', same: 'Same line (or space), so it\'s the same note.' }[q.ans];
+  rbScore(ok, ok ? null : { kind: 'pstep', clef: q.clef, p1: q.p1, p2: q.p2, ans: q.ans, picked: q.opts[k] });
+  rbFeedback(ok, ok ? rbPick(RB_OK) : 'It\'s a ' + q.ans + '.', why);
+};
+
+// 7 · ECHO THE TUNE — hear 2–3 notes, play them back on the piano
+function pbEchoQ() {
+  const q = RB.q, [lo, hi] = PB_KEYS[RB.tier];
+  q.played = [];
+  rbBody().innerHTML = rbScoreBar() +
+    '<div class="ear-prompt">Listen, then play it back on the piano.</div>' +
+    '<div class="rb-btnrow"><button type="button" class="ear-hear-btn rb-hear" data-snd="1" onclick="pbPlay(RB_Q().notes,this,0.62)">▶ HEAR THE TUNE</button>' +
+    '<button type="button" class="ear-answer-btn pb-undo" onclick="pbEchoUndo()">⌫ UNDO</button></div>' +
+    '<div class="pb-chips" id="pb-chips"></div>' +
+    '<div class="pb-kbd" id="pb-kbd">' + pbKeysHTML(lo, hi) + '</div>' +
+    '<div class="rb-fb" id="rb-fb"></div>';
+  pbEchoChips();
+  pbBindKeys(m => pbEchoTap(m));
+  rbLater(() => pbPlay(q.notes, document.querySelector('#rb-body .rb-hear'), 0.62), 300);
+}
+function pbEchoChips(result) {
+  const q = RB.q, el = document.getElementById('pb-chips'); if (!el) return;
+  let h = '<span class="pb-chip-lbl">YOU:</span>';
+  for (let i = 0; i < q.notes.length; i++) {
+    const m = q.played[i], st = result ? (m === q.notes[i] ? ' ok' : ' no') : '';
+    h += '<span class="pb-chip' + (m != null ? ' on' : '') + st + '">' + (m != null ? (result ? (m === q.notes[i] ? '✓ ' : '✗ ') : '') + pbLetter(m) : (i + 1)) + '</span>';
+  }
+  if (result) { h += '<span class="pb-chip-lbl">TUNE:</span>' + q.notes.map(m => '<span class="pb-chip on ok">' + pbLetter(m) + '</span>').join(''); }
+  el.innerHTML = h;
+}
+window.pbEchoUndo = function () { const q = RB.q; if (RB.answered || !q.played.length) return; q.played.pop(); pbEchoChips(); };
+function pbEchoTap(m) {
+  const q = RB.q; if (RB.answered || q.played.length >= q.notes.length) return;
+  q.played.push(m); pbEchoChips();
+  if (q.played.length < q.notes.length) return;
+  q.tries++;
+  const ok = q.played.every((x, i) => x === q.notes[i]);
+  pbEchoChips(true);
+  if (ok || q.tries >= 2) {
+    RB.answered = true;
+    rbScore(ok, ok ? null : { kind: 'pecho', notes: q.notes.slice(), played: q.played.slice() });
+    rbFeedback(ok, ok ? 'You played it back!' : 'Here\'s the tune: ' + q.notes.map(pbLetter).join(' '), ok ? 'Great ears. The tune was ' + q.notes.map(pbLetter).join(' ') + '.' : 'Tap ▶ HEAR THE TUNE and play along with the green letters.');
+  } else {
+    rbChime(false);
+    rbShowFb(false, 'Close! Try it once more.', 'The ✗ notes didn\'t match. Hear it again, then play it back.',
+      '<button type="button" class="ear-answer-btn rb-retry" data-snd="1" onclick="pbEchoRetry()">↻ TRY AGAIN</button>');
+  }
+}
+window.pbEchoRetry = function () { const q = RB.q; q.played = []; pbEchoChips(); const fb = document.getElementById('rb-fb'); fb.classList.remove('show'); fb.innerHTML = ''; rbBody().classList.remove('rb-answered'); };
+
+// 8 · FIND IT ON THE GUITAR — first position, high E on top like tab
+function pbGuitarQ() {
+  const q = RB.q, c = pbCard(q.card);
+  const top = q.mode === 'name'
+    ? '<div class="ear-prompt">Find <b class="pb-gold">' + (c.name === 'Middle C' ? 'Middle C' : c.name.replace(/^Low /, 'low ')) + '</b> on the guitar.</div><div class="pb-gtr-name">' + c.letter + '</div>'
+    : '<div class="ear-prompt">Find this note on the guitar.</div><div class="rb-staff pb-staff pb-find-staff">' + pbStaff(c) + '</div>';
+  rbBody().innerHTML = rbScoreBar() + top + '<div class="pb-neck-box" id="pb-neck">' + pbNeckHTML() + '</div><div class="rb-fb" id="rb-fb"></div>';
+  document.getElementById('pb-neck').addEventListener('pointerdown', e => {
+    const r = e.target.closest('.pb-cell'); if (!r) return; e.preventDefault();
+    const s = +r.dataset.s, f = +r.dataset.f; pbGtrPlay(PB_GTR[s].o + f); pbGuitarAns(s, f);
+  });
+}
+function pbGuitarAns(s, f) {
+  if (RB.answered) return; RB.answered = true;
+  const q = RB.q, c = pbCard(q.card), m = PB_GTR[s].o + f;
+  const ok = q.mode === 'name' && c.name !== 'Middle C' && !c.guitarOnly ? pbLetter(m) === c.letter : m === c.midi;
+  const spots = pbGtrSpots(c.midi);
+  const marks = spots.map(p => ({ s: p.s, f: p.f, cls: 'ok', tag: '✓' }));
+  if (!ok) marks.push({ s: s, f: f, cls: 'no', tag: '✗' });
+  else if (!spots.some(p => p.s === s && p.f === f)) marks.push({ s: s, f: f, cls: 'ok', tag: '✓' });
+  document.getElementById('pb-neck').innerHTML = pbNeckHTML(marks);
+  rbScore(ok, ok ? null : { kind: 'pnote', card: c.id, picked: 'you tapped ' + pbLetter(m) });
+  rbFeedback(ok, ok ? 'Yes! That\'s ' + c.letter + '.' : 'That one was ' + pbLetter(m) + '.', 'Play ' + c.name + ' on the ' + pbGtrSay(spots[0]) + '.');
+}
+// === PITCH BASICS (Lesson) — END ===
+
 
 // === HOME CAROUSEL — 3D NAVIGATION ===
 const CAROUSEL_DATA = {
@@ -15184,6 +15781,55 @@ window.lessonOpenFocus = function (kind) {
     const ui = eval(f.ui); if (typeof ui === 'function') ui();
   } catch (e) { console.warn('lesson focus', kind, e); }
 };
+// === QUIZ LINKS (?quiz=…) — START ===
+// Every Lesson game + Challenge (Arcade) gets a direct link. The link shows one
+// START card (the tap also unlocks audio), then drops straight into the game on
+// its easiest setting — no level picker, no config screen.
+const KL_QUIZ_LINKS = {
+  'rhythm-flashcards': { rb: 'flash' }, 'rhythm-hear-it': { rb: 'hear' }, 'rhythm-see-it': { rb: 'see' },
+  'rhythm-fill': { rb: 'fill' }, 'rhythm-echo': { rb: 'echo' }, 'rhythm-blocks': { rb: 'block' },
+  'note-flashcards': { rb: 'pflash' }, 'name-the-key': { rb: 'pkey' }, 'find-the-key': { rb: 'pfind' },
+  'high-or-low': { rb: 'philo' }, 'place-the-note': { rb: 'pplace' }, 'step-skip-same': { rb: 'pstep' },
+  'echo-the-tune': { rb: 'pecho' }, 'guitar-notes': { rb: 'pguitar' },
+  'read-the-staff': { focus: 'notation' }, 'intervals': { focus: 'ear-interval' }, 'build-intervals': { focus: 'build-interval' },
+  'write-what-you-hear': { focus: 'transcription' }, 'chords': { focus: 'ear-chord' }, 'scales': { focus: 'ear-scale' },
+  'progressions': { focus: 'ear-progression' }, 'build-chords': { focus: 'build-chord' }, 'rhythm-reading': { focus: 'rhythm-write' },
+  'tempo': { focus: 'al-tempo' }, 'texture': { focus: 'al-texture' }, 'build-scales': { focus: 'build-scale' },
+  'scale-degrees': { focus: 'ear-scaleDegree' }, 'theory': { focus: 'theory' }, 'drum-and-tab': { focus: '_drumtab', name: 'Drum Notation & Guitar Tab', icon: '🥁' },
+  'listening': { mod: 'active_listening', name: 'Active Listening', icon: '🔊' },
+  'instruments': { mod: 'instrument_anatomy', name: 'Instrument Anatomy', icon: '🎸' },
+  'challenge': { arcade: true, name: 'Challenge Mode', icon: '🎧', what: 'Rapid-fire questions from every skill. How far can you get?' },
+};
+let klQuizPending = null;
+function klQuizLink(slug) {
+  const q = KL_QUIZ_LINKS[String(slug).toLowerCase()]; if (!q) return false;
+  let info = { name: q.name, icon: q.icon, what: q.what };
+  if (q.rb) { const g = RB_GAMES.concat(PB_GAMES).find(x => x.id === q.rb); if (g) info = { name: g.name, icon: g.icon, what: g.what }; }
+  if (q.focus) { const t = MT_TUTORIALS.find(x => x.kind === q.focus); if (t && !q.name) info = { name: q.focus === 'rhythm-write' ? 'Rhythm Reading' : t.name, icon: t.icon, what: t.what }; }
+  klQuizPending = q;
+  const el = document.createElement('div');
+  el.id = 'kl-quiz-go'; el.className = 'kl-quiz-go';
+  el.innerHTML = '<div class="kl-quiz-card"><div class="kl-quiz-icon">' + (info.icon || '🎵') + '</div>' +
+    '<div class="kl-quiz-name">' + (info.name || 'Music Quiz') + '</div>' +
+    (info.what ? '<div class="kl-quiz-what">' + info.what + '</div>' : '') +
+    '<button type="button" class="ear-start-btn" onclick="klQuizGo()">▶ START</button></div>';
+  document.body.appendChild(el);
+  return true;
+}
+window.klQuizGo = function () {
+  const q = klQuizPending; klQuizPending = null;
+  const el = document.getElementById('kl-quiz-go'); if (el) el.remove();
+  if (!q) return;
+  try { getAudio(); } catch (e) {}   // this tap unlocks sound
+  klState._lessonReturn = 'link';
+  if (q.arcade) { openMixtape(); startMixtape(); return; }
+  if (q.rb) { rbOpen(q.rb); RB.tier = 1; rbStart(); return; }
+  if (q.focus) lessonOpenFocus(q.focus); else selectModule(q.mod);
+  if (document.querySelector('#level-select.active')) { startSession('beginner'); return; }
+  const b = document.querySelector('.screen.active .ear-start-btn, .screen.active .anatomy-start-btn');
+  if (b) b.click();
+};
+// === QUIZ LINKS — END ===
 function buildCarousel() {
   const list = document.getElementById('bok-list');
   if (!list) return;
@@ -19135,8 +19781,8 @@ function klLoadPlayers() {
     let mattAv = null;
     try { mattAv = JSON.parse(localStorage.getItem('kanteon_matt_avatar') || 'null'); } catch (e) {}
     const matt = mattAv ? Object.assign({}, KL_MATT, { avatar: mattAv }) : KL_MATT;
-    return [matt, ...others];
-  } catch (e) { return [KL_MATT]; }
+    return KL_DEV_UNLOCKED ? [matt, ...others] : others;   // Matt's tile only on an unlocked device
+  } catch (e) { return KL_DEV_UNLOCKED ? [KL_MATT] : []; }
 }
 function klSavePlayers(list) {
   try {
@@ -19904,6 +20550,7 @@ window.klEnter = klEnter;
 // main screen with no way back to town.)
 window.klBookBack = function() {
   if (klState._lessonReturn === 'modes') { klShowModeSelect(); return; }
+  if (KL_QUIZ_SITE) { if (klState.kid) klShowModeSelect(); else klEnter(); return; }
   if (klState.kid) {
     showScreen('kidlab');
     klRenderTown();
@@ -19923,6 +20570,7 @@ window.klOpenTools = function(from) {
 
 // Three-mode landing: Story / Lesson / Arcade, shown after a player is chosen.
 window.klEnterStory = function() {
+  if (KL_QUIZ_SITE) { klShowModeSelect(); return; }   // quiz site has no Story mode
   showScreen('kidlab');
   klStartDayClock(); // run the day clock even when we land straight in the house
   if (klState._needStoryIntro) {
@@ -19963,15 +20611,16 @@ window.klShowModeSelect = function() {
       '<div class="kl-mode-hello">Hey ' + (kid.name || 'Player') + ' — pick a mode</div>' +
       klStreakBadgeHTML() +
       '<div class="kl-modes">' +
+        (KL_QUIZ_SITE ? '' :
         '<button class="kl-mode kl-mode-story" onclick="klEnterStory()">' +
           '<div class="kl-mode-icon">🎸</div>' +
           '<div class="kl-mode-name">STORY MODE</div>' +
           '<div class="kl-mode-sub">Build your band &amp; play the campaign</div>' +
-        '</button>' +
+        '</button>') +
         '<button class="kl-mode kl-mode-arcade" onclick="openMixtape()">' +
           '<div class="kl-mode-icon">🎧</div>' +
           '<div class="kl-mode-name">ARCADE MODE</div>' +
-          '<div class="kl-mode-sub">Rapid-fire mixtape &amp; world leaderboard</div>' +
+          '<div class="kl-mode-sub">Rapid-fire mixtape' + (KL_QUIZ_SITE ? ' — beat your best' : ' &amp; world leaderboard') + '</div>' +
         '</button>' +
         '<button class="kl-mode kl-mode-lesson" onclick="klOpenTools(\'modes\')">' +
           '<div class="kl-mode-icon">📖</div>' +
@@ -21565,15 +22214,14 @@ window.klDrumCheck = function() {
 // ── DEV-ONLY LEVEL JUMPER (Matt account only) ──────────────────────────
 // Returns a row of jump buttons so any puzzle can be reached instantly during
 // testing. Renders ONLY when the current player is Matt — invisible to kids.
-function klIsDev() { return klState.kid && klState.kid.id === 'matt'; }
+function klIsDev() { return KL_DEV_UNLOCKED && !!klState.kid && klState.kid.id === 'matt'; }
 // SLICE 1 gate: compose-a-song is on only for the dev/matt save for now. Flip to all
 // players by dropping the klIsDev() check; kill entirely via KL_FEAT_COMPOSE = false.
 function klComposeOn() { return KL_FEAT_COMPOSE && klIsDev(); }
 // Dev is "available" if a Matt profile exists — used on the player-select menu,
 // where no kid is selected yet so klIsDev() would be false.
 function klIsDevAvailable() {
-  try { return klIsDev() || klLoadPlayers().some(k => k.id === 'matt'); }
-  catch (e) { return klIsDev(); }
+  return KL_DEV_UNLOCKED;   // hidden from visitors on both sites until ?dev= unlocks this device
 }
 // (klOpenDevFromMenu removed — its menu button was retired in b29-19)
 
@@ -24548,7 +25196,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.08a'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.15a'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
@@ -32083,6 +32731,7 @@ function mtRenderGlobalHi() {
   }
 }
 async function mtFetchGlobalHi() {
+  if (KL_QUIZ_SITE || !db) return;   // quiz site: no world leaderboard
   try {
     const snap = await getDoc(doc(db, 'leaderboard', 'mixtape'));
     mtBoard = snap.exists() ? mtNormalizeBoard(snap.data()) : [];
@@ -32097,7 +32746,7 @@ function mtBoardQualifies(score) {
 // Writes a named entry; re-reads first so concurrent runs merge. Returns 1-based
 // rank if it made the board, else 0. Never throws.
 async function mtSubmitBoard(name, score, difficulty) {
-  if (!score || score <= 0) return 0;
+  if (!score || score <= 0 || KL_QUIZ_SITE || !db) return 0;
   const clean = (name || 'Anon').toString().trim().slice(0, 14) || 'Anon';
   try {
     const ref = doc(db, 'leaderboard', 'mixtape');
@@ -34894,7 +35543,7 @@ function mtSetupBoardEntry(score, difficulty) {
   const status = document.getElementById('mt-go-entry-status');
   if (!wrap) return;
   mtPendingEntry = { score: score, difficulty: difficulty };
-  if (score > 0 && mtBoardQualifies(score)) {
+  if (score > 0 && !KL_QUIZ_SITE && mtBoardQualifies(score)) {
     let prefill = '';
     try { if (typeof klState !== 'undefined' && klState.kid && klState.kid.name && !klState.guest) prefill = klState.kid.name; } catch (e) {}
     input.value = prefill;
@@ -34983,6 +35632,11 @@ async function boot() {
     // === FIRESTORE SILENT-FAIL — START ===
     // If anonymous auth fails (offline / project misconfig), boot the game
     // anyway in local-only mode. And if NOTHING fires within 4s, route regardless.
+    if (KL_QUIZ_SITE) {
+      // No sign-in, no database: progress lives in this browser only.
+      const local = klLoadLocalUser(); if (local) userData = { ...userData, ...local };
+      routeFromURL();
+    } else {
     signInAnonymously(auth).catch(() => {
       dbDisabled = true;
       console.warn('Auth unavailable — running local-only this session.');
@@ -34997,12 +35651,15 @@ async function boot() {
         routeFromURL();
       }
     });
+    }
 
     // === FIRESTORE SILENT-FAIL — START ===
     // Routing factored out of the auth callback so BOTH auth-success and
     // auth-failure paths land the player in the game. Guarded: routes once.
     function routeFromURL() {
       if (window.__klRouted) return; window.__klRouted = true;
+      const quizSlug = new URLSearchParams(location.search).get('quiz');
+      if (quizSlug && klQuizLink(quizSlug)) return;
       const startScreen = new URLSearchParams(location.search).get('screen');
         if (startScreen === 'index') {
           currentModule = 'transcription_lab';
