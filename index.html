@@ -3441,7 +3441,11 @@
     flex: 0 0 auto; min-width: 70px; text-align: right;
     font-weight: 900; font-size: 20px; color: var(--gold);
   }
-  .kl-quiz-site #mt-world-best, .kl-quiz-site .mt-board-open, .kl-quiz-site #mt-go-entry { display: none !important; }
+  .mt-go-reroll { display: none; }
+  .kl-quiz-site .mt-go-reroll { display: inline-block; font-size: 22px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(240,192,64,0.5); color: var(--text); }
+  .kl-quiz-site .mt-go-name[readonly] { cursor: default; }
+  .lm-done { margin-left: auto; color: #4ade80; font-size: 20px; font-weight: 900; }
   .kl-quiz-go { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center;
     background: var(--bg); padding: 24px; }
   .kl-quiz-card { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-width: 520px; }
@@ -7965,6 +7969,7 @@
       <div class="mt-go-entry-status" id="mt-go-entry-status"></div>
       <div class="mt-go-entry-row">
         <input class="mt-go-name" id="mt-go-name" maxlength="14" placeholder="YOUR NAME" autocomplete="off" spellcheck="false" />
+        <button class="mt-go-reroll" id="mt-go-reroll" onclick="fmtRerollName()" title="Pick a different name">🎲</button>
         <button class="mt-go-save" id="mt-go-save" onclick="mtSaveBoardEntry()">SAVE TO LEADERBOARD</button>
       </div>
     </div>
@@ -8244,10 +8249,11 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gsta
 import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, serverTimestamp, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // === SITE SWITCH (Fun Music Training) — START ===
-// One game file, two sites. The quiz site has no Story mode, no sign-in and no
-// database. It turns on by domain (add the domain to KL_QUIZ_HOSTS once it's
-// bought) or anywhere with ?site=quiz (sticks for this tab; ?site=kanteon = off).
-const KL_QUIZ_HOSTS = [];   // e.g. ['funmusictraining.com']
+// One game file, two sites. The quiz site (Fun Music Training) has no Story mode,
+// its own leaderboard and kid-safe auto player names (no typed names, no personal
+// info). It turns on by domain, or anywhere with ?site=quiz (sticks for this tab;
+// ?site=kanteon = off).
+const KL_QUIZ_HOSTS = ['funmusictraining.com'];
 const KL_QUIZ_SITE = (() => {
   try {
     if (KL_QUIZ_HOSTS.includes(location.hostname.replace(/^www\./, ''))) return true;
@@ -8257,7 +8263,7 @@ const KL_QUIZ_SITE = (() => {
     return sessionStorage.getItem('kl_site') === 'quiz';
   } catch (e) { return false; }
 })();
-if (KL_QUIZ_SITE) document.documentElement.classList.add('kl-quiz-site');
+if (KL_QUIZ_SITE) { document.documentElement.classList.add('kl-quiz-site'); document.title = 'Fun Music Training'; }
 // DEV bar + Matt profile are hidden on BOTH sites until unlocked on this device
 // with ?dev=<word> (any case). ?dev=off locks it again. Only a hash is stored.
 const KL_DEV_KEY = 'kl_dev_ok', KL_DEV_HASH = '1457klv';
@@ -8284,9 +8290,9 @@ const firebaseConfig = {
   appId: "1:579749309046:web:d4b957e8bd876658498d57"
 };
 
-const fbApp = KL_QUIZ_SITE ? null : initializeApp(firebaseConfig);   // quiz site: Firebase never starts
-const auth = KL_QUIZ_SITE ? null : getAuth(fbApp);
-const db = KL_QUIZ_SITE ? null : getFirestore(fbApp);
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    KANTEON — CONTROL PANEL   (safe-to-edit knobs — Matt edits these)
@@ -14096,7 +14102,7 @@ function playStickClick(t, ctx) {
 // If Firestore is unreachable/misconfigured (the repeating 400s), disable it for
 // the session and run on a localStorage mirror instead. The game NEVER depends
 // on the network to boot or play.
-let dbDisabled = KL_QUIZ_SITE;   // quiz site: local-only, always
+let dbDisabled = false;
 const KL_LOCAL_USER_KEY = 'kanteon_user_local';
 function klLoadLocalUser() {
   try { return JSON.parse(localStorage.getItem(KL_LOCAL_USER_KEY) || 'null'); } catch (e) { return null; }
@@ -14154,8 +14160,8 @@ function klRhythmBump(level, dir) {
 // === BPM SPEED-LADDER (rhythm) — END ===
 
 async function saveXp(xpEarned, correct, total, moduleKey, level) {
-  if (!uid && !KL_QUIZ_SITE) return;              // quiz site has no uid — still saves to the local mirror
-  const ref = (uid && db) ? doc(db, 'users', uid) : null;
+  if (!uid) return;
+  const ref = doc(db, 'users', uid);
   const today = new Date().toDateString();
   const newXp = (userData.totalXp || 0) + xpEarned;
   const newLevel = Math.floor(newXp / XP_PER_LEVEL) + 1;
@@ -15157,11 +15163,22 @@ window.rbBlockCheck = function () {
 };
 
 // ── end of round: "Your misses" + tier unlock ──
+// Push the Basics maps saveXp doesn't cover (checkmarks + earned BPM) to the account,
+// so a reload (which pulls the server copy over local) keeps them.
+function rbSyncProg() {
+  if (!uid || dbDisabled) return;
+  const p = rbProg(), k = 'moduleProgress.' + rbProgKey() + '.', upd = {};
+  if (p.done) upd[k + 'done'] = p.done;
+  if (p.bpm) upd[k + 'bpm'] = p.bpm;
+  if (Object.keys(upd).length) updateDoc(doc(db, 'users', uid), upd).catch(() => {});
+}
 function rbFinish() {
   rbHush(); RB.view = 'end';
   const total = RB.scored || 1, acc = Math.round(100 * RB.correct / total), before = rbUnlocked();
   const flip = !!rbGame(RB.game).flip;
   let speed = null;
+  { const p = rbProg(); p.done = p.done || {}; p.done[RB.game] = Math.max(p.done[RB.game] || 0, flip ? 100 : acc); }   // quiz-site checkmarks
+  if (flip) { try { klSaveLocalUser(); } catch (e) {} }
   if (!flip) {
     const p = rbProg(), key = 't' + RB.tier, rec = p[key] || (p[key] = { sessions: 0, correct: 0, xp: 0 });
     rec.best = Math.max(rec.best || 0, acc); rec.games = rec.games || {}; rec.games[RB.game] = Math.max(rec.games[RB.game] || 0, acc);
@@ -15169,6 +15186,7 @@ function rbFinish() {
     try { klSaveLocalUser(); } catch (e) {}
     try { saveXp(RB.correct * 10, RB.correct, RB.scored, rbProgKey(), key); } catch (e) {}   // same path as the other Lesson modules
   }
+  rbSyncProg(); try { buildCarousel(); } catch (e) {}   // landing shows the new ✓ on return
   const after = rbUnlocked();
   const title = acc >= 95 ? 'Perfect run! 🎉' : acc >= RB_UNLOCK ? 'Locked in! 🎉' : acc >= 60 ? 'Getting there!' : 'Good practice!';
   let h = '<div class="rb-end"><div class="ear-prompt">' + title + '</div>' +
@@ -15210,11 +15228,18 @@ window.rbMissPlay = function (k, side, btn) {
 };
 window.rbIntro = rbIntro; window.rbHush = rbHush;
 // Lesson landing: the Rhythm Basics group (cards in order 1–6)
+// Quiz site: ✓ on a Basics card once that game is passed (80%+) — flip cards once played.
+function lmDoneMark(id) {
+  if (!KL_QUIZ_SITE) return '';
+  const mp = (userData && userData.moduleProgress) || {}, track = PB_GAMES.some(g => g.id === id) ? 'pitch_basics' : 'rhythm_basics';
+  const d = (mp[track] && mp[track].done) || {};
+  return (d[id] || 0) >= RB_UNLOCK ? '<span class="lm-done" title="Done">✓</span>' : '';
+}
 function rbLandingHTML() {
   let h = '<div class="lm-group-title">🥁 RHYTHM BASICS <span>· new to reading rhythm? start here</span></div><div class="mt-tut-list lm-list rb-list">';
   RB_GAMES.forEach((g, k) => {
     h += '<button type="button" class="mt-tut-card lm-card rb-lm-card" onclick="rbOpen(\'' + g.id + '\')">' +
-      '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span></div>' +
+      '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span>' + lmDoneMark(g.id) + '</div>' +
       '<div class="mt-tut-what">' + g.what + '</div><span class="mt-tut-try lm-go">▶ START</span></button>';
   });
   return h + '</div>' + pbLandingHTML() + '<div class="lm-group-title">🎵 ALL SKILLS</div>';
@@ -15484,7 +15509,7 @@ function pbLandingHTML() {
   let h = '<div class="lm-group-title">🎹 PITCH BASICS <span>· new to reading notes? start here</span></div><div class="mt-tut-list lm-list rb-list">';
   PB_GAMES.forEach((g, k) => {
     h += '<button type="button" class="mt-tut-card lm-card pb-lm-card" onclick="rbOpen(\'' + g.id + '\')">' +
-      '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span></div>' +
+      '<div class="mt-tut-top"><span class="mt-tut-icon">' + g.icon + '</span><span class="mt-tut-name">' + (k + 1) + ' · ' + g.name + '</span>' + lmDoneMark(g.id) + '</div>' +
       '<div class="mt-tut-what">' + g.what + '</div><span class="mt-tut-try lm-go">▶ START</span></button>';
   });
   return h + '</div>';
@@ -20620,7 +20645,7 @@ window.klShowModeSelect = function() {
         '<button class="kl-mode kl-mode-arcade" onclick="openMixtape()">' +
           '<div class="kl-mode-icon">🎧</div>' +
           '<div class="kl-mode-name">ARCADE MODE</div>' +
-          '<div class="kl-mode-sub">Rapid-fire mixtape' + (KL_QUIZ_SITE ? ' — beat your best' : ' &amp; world leaderboard') + '</div>' +
+          '<div class="kl-mode-sub">Rapid-fire mixtape &amp; world leaderboard</div>' +
         '</button>' +
         '<button class="kl-mode kl-mode-lesson" onclick="klOpenTools(\'modes\')">' +
           '<div class="kl-mode-icon">📖</div>' +
@@ -25196,7 +25221,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.15a'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.15b'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
@@ -32730,14 +32755,27 @@ function mtRenderGlobalHi() {
     }
   }
 }
+const MT_BOARD_DOC = KL_QUIZ_SITE ? 'fmt_mixtape' : 'mixtape';   // each site keeps its own Top 10
 async function mtFetchGlobalHi() {
-  if (KL_QUIZ_SITE || !db) return;   // quiz site: no world leaderboard
   try {
-    const snap = await getDoc(doc(db, 'leaderboard', 'mixtape'));
+    const snap = await getDoc(doc(db, 'leaderboard', MT_BOARD_DOC));
     mtBoard = snap.exists() ? mtNormalizeBoard(snap.data()) : [];
   } catch (e) { /* offline / rules — keep cache */ }
   mtRenderGlobalHi();
 }
+// ── Kid-safe player names (quiz site): picked from fixed lists, never typed ──
+const FMT_ADJ = ['Purple','Groovy','Sparkly','Mighty','Cosmic','Jazzy','Speedy','Sunny','Funky','Brave','Bouncy','Shiny','Turbo','Happy','Electric','Golden','Swift','Clever','Lucky','Rocket'];
+const FMT_NOUN = ['Tuba','Banjo','Drummer','Piano','Trumpet','Violin','Cello','Bongo','Kazoo','Ukulele','Flute','Guitar','Maraca','Tambourine','Harp','Sax','Bass','Cymbal','Triangle','Xylophone'];
+function fmtNewName() { const r = a => a[Math.floor(Math.random() * a.length)]; return r(FMT_ADJ) + ' ' + r(FMT_NOUN) + ' ' + (10 + Math.floor(Math.random() * 90)); }
+function fmtPlayerName() {
+  let n = null; try { n = localStorage.getItem('fmt_name'); } catch (e) {}
+  if (!n) { n = fmtNewName(); try { localStorage.setItem('fmt_name', n); } catch (e) {} }
+  return n;
+}
+window.fmtRerollName = function () {
+  const n = fmtNewName(); try { localStorage.setItem('fmt_name', n); } catch (e) {}
+  const i = document.getElementById('mt-go-name'); if (i) i.value = n;
+};
 function mtBoardQualifies(score) {
   if (!score || score <= 0) return false;
   if (mtBoard.length < MT_BOARD_MAX) return true;
@@ -32746,10 +32784,10 @@ function mtBoardQualifies(score) {
 // Writes a named entry; re-reads first so concurrent runs merge. Returns 1-based
 // rank if it made the board, else 0. Never throws.
 async function mtSubmitBoard(name, score, difficulty) {
-  if (!score || score <= 0 || KL_QUIZ_SITE || !db) return 0;
-  const clean = (name || 'Anon').toString().trim().slice(0, 14) || 'Anon';
+  if (!score || score <= 0) return 0;
+  const clean = KL_QUIZ_SITE ? fmtPlayerName() : ((name || 'Anon').toString().trim().slice(0, 14) || 'Anon');   // quiz site: only picked names go public
   try {
-    const ref = doc(db, 'leaderboard', 'mixtape');
+    const ref = doc(db, 'leaderboard', MT_BOARD_DOC);
     let entries = [];
     try { const snap = await getDoc(ref); if (snap.exists()) entries = mtNormalizeBoard(snap.data()); } catch (e) {}
     entries.push({ name: clean, score: score, difficulty: difficulty, at: Date.now() });
@@ -35543,13 +35581,14 @@ function mtSetupBoardEntry(score, difficulty) {
   const status = document.getElementById('mt-go-entry-status');
   if (!wrap) return;
   mtPendingEntry = { score: score, difficulty: difficulty };
-  if (score > 0 && !KL_QUIZ_SITE && mtBoardQualifies(score)) {
+  if (score > 0 && mtBoardQualifies(score)) {
     let prefill = '';
     try { if (typeof klState !== 'undefined' && klState.kid && klState.kid.name && !klState.guest) prefill = klState.kid.name; } catch (e) {}
+    if (KL_QUIZ_SITE) prefill = fmtPlayerName();
     input.value = prefill;
-    input.disabled = false;
+    input.disabled = false; input.readOnly = KL_QUIZ_SITE;
     if (btn) { btn.disabled = false; btn.textContent = 'SAVE TO LEADERBOARD'; }
-    if (status) status.textContent = '🏆 You made the all-time Top 10! Enter a name:';
+    if (status) status.textContent = KL_QUIZ_SITE ? '🏆 You made the all-time Top 10! Your player name:' : '🏆 You made the all-time Top 10! Enter a name:';
     wrap.style.display = 'block';
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
   } else {
@@ -35632,11 +35671,6 @@ async function boot() {
     // === FIRESTORE SILENT-FAIL — START ===
     // If anonymous auth fails (offline / project misconfig), boot the game
     // anyway in local-only mode. And if NOTHING fires within 4s, route regardless.
-    if (KL_QUIZ_SITE) {
-      // No sign-in, no database: progress lives in this browser only.
-      const local = klLoadLocalUser(); if (local) userData = { ...userData, ...local };
-      routeFromURL();
-    } else {
     signInAnonymously(auth).catch(() => {
       dbDisabled = true;
       console.warn('Auth unavailable — running local-only this session.');
@@ -35651,7 +35685,6 @@ async function boot() {
         routeFromURL();
       }
     });
-    }
 
     // === FIRESTORE SILENT-FAIL — START ===
     // Routing factored out of the auth callback so BOTH auth-success and
