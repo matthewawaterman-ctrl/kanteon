@@ -6964,7 +6964,7 @@
   </div>
 
   <div class="ear-start-bar">
-    <button class="ear-start-btn" id="ear-start-btn" onclick="startEarFreestyle()">START FREESTYLE</button>
+    <button class="ear-start-btn" id="ear-start-btn" onclick="startEarFreestyle()">START</button>
   </div>
 </div>
 
@@ -6972,7 +6972,7 @@
 <div class="screen" id="ear-session">
   <div class="module-header">
     <button class="back-btn" onclick="endEarSession()">←</button>
-    <div class="module-header-title" id="ear-session-title">EAR TRAINING · FREESTYLE</div>
+    <div class="module-header-title" id="ear-session-title">EAR TRAINING</div>
   </div>
 
   <div class="ear-session-body">
@@ -7135,7 +7135,7 @@
   </div>
 
   <div class="ear-start-bar">
-    <button class="ear-start-btn" id="al-start-btn" onclick="startAlFreestyle()">START FREESTYLE</button>
+    <button class="ear-start-btn" id="al-start-btn" onclick="startAlFreestyle()">START</button>
   </div>
 </div>
 
@@ -7143,7 +7143,7 @@
 <div class="screen" id="al-session">
   <div class="module-header">
     <button class="back-btn" onclick="endAlSession()">←</button>
-    <div class="module-header-title" id="al-session-title">ACTIVE LISTENING · FREESTYLE</div>
+    <div class="module-header-title" id="al-session-title">ACTIVE LISTENING</div>
   </div>
 
   <div class="ear-session-body">
@@ -7523,7 +7523,7 @@
   </div>
 
   <div class="ear-start-bar">
-    <button class="ear-start-btn" id="theory-start-btn" onclick="startTheory()">START FREESTYLE</button>
+    <button class="ear-start-btn" id="theory-start-btn" onclick="startTheory()">START</button>
   </div>
 </div>
 
@@ -7853,7 +7853,7 @@
   </div>
 
   <div class="ear-start-bar">
-    <button class="ear-start-btn" id="notation-start-btn" onclick="startNotation()">START FREESTYLE</button>
+    <button class="ear-start-btn" id="notation-start-btn" onclick="startNotation()">START</button>
   </div>
 </div>
 
@@ -7861,7 +7861,7 @@
 <div class="screen" id="notation-session">
   <div class="module-header">
     <button class="back-btn" onclick="endNotationSession()">←</button>
-    <div class="module-header-title" id="notation-session-title">NOTATION · FREESTYLE</div>
+    <div class="module-header-title" id="notation-session-title">NOTATION</div>
   </div>
 
   <div class="notation-session-body">
@@ -9312,7 +9312,7 @@ function refreshEarConfigUI() {
   });
   const btn = document.getElementById('ear-start-btn');
   btn.disabled = !enabled;
-  btn.textContent = enabled ? 'START FREESTYLE' : 'ENABLE A MODE WITH 2+ ITEMS SELECTED';
+  btn.textContent = enabled ? 'START' : 'ENABLE A MODE WITH 2+ ITEMS SELECTED';
 }
 
 // Active pool = all enabled modes with 2+ items
@@ -11770,7 +11770,7 @@ function refreshAlConfigUI() {
   });
   const btn = document.getElementById('al-start-btn');
   btn.disabled = !enabled;
-  btn.textContent = enabled ? 'START FREESTYLE' : 'ENABLE A MODE WITH 2+ ITEMS SELECTED';
+  btn.textContent = enabled ? 'START' : 'ENABLE A MODE WITH 2+ ITEMS SELECTED';
 }
 
 function getActiveAlPool() {
@@ -25251,7 +25251,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.15e'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.15f'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
