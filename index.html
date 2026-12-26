@@ -6090,6 +6090,19 @@
   #notation-session .notation-mcq-visual-btn { padding: clamp(10px, 1.8vh, 18px) 12px; }
   #notation-session .notation-mcq-visual-btn svg { max-width: min(380px, 100%) !important; width: 100% !important; height: clamp(110px, 19vh, 200px) !important; }
   #notation-session .notation-mcq-visual-btn .nmv-label { font-size: clamp(16px, min(1.8vw, 3vh), 24px); }
+  /* Lesson feedback: one compact row (result · explanation · NEXT) so answering never pushes the screen into a scroll */
+  @media (min-width: 700px) {
+    .ear-feedback-inline.show { flex-direction: row !important; align-items: center !important; justify-content: space-between; gap: 18px !important; padding: 10px 6px !important; margin-top: 4px !important; }
+    .ear-feedback-inline .feedback-result { flex: none; white-space: nowrap; }
+    .ear-feedback-inline .feedback-explanation { flex: 1 1 auto !important; text-align: left !important; padding: 0 !important; }
+    .ear-feedback-inline > .feedback-next, .ear-feedback-inline > div:last-child { flex: none; }
+  }
+  #notation-session .notation-visual { flex-shrink: 0; }   /* never squeeze the staff/tab under the prompt */
+  @media (max-height: 700px) {
+    #notation-session .notation-session-body { gap: 8px; padding-top: 10px; padding-bottom: 8px; }
+    #notation-session .notation-visual { min-height: 0; padding: 6px 16px; }
+    #notation-session .notation-visual svg { max-height: 21vh; }
+  }
   #notation-session .notation-tab-description { font-size: clamp(18px, min(2vw, 3.4vh), 28px); }
   /* role: feedback (verdict, why-text, NEXT)  ← .mt-why / .mt-next-btn */
   #rb-session .feedback-result, #ear-session .feedback-result, #al-session .feedback-result, #notation-session .feedback-result, #build-session .feedback-result, #theory-session .feedback-result, #anatomy-session .feedback-result { font-size: clamp(26px, min(3vw, 5vh), 44px) !important; }
@@ -14870,7 +14883,7 @@ function rbShowFb(ok, title, why, acts) {
   body.classList.add('rb-answered');
   const sb = body.querySelector('.rb-score'); if (sb && sb.nextElementSibling !== fb) sb.after(fb);
   fb.innerHTML = '<div class="rb-fb-row"><div class="rb-fb-txt"><div class="feedback-result rb-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '↻ ') + title + '</div>' +
-    (why ? '<div class="feedback-explanation rb-why">' + why + '</div>' : '') + '</div><div class="rb-fb-acts">' + acts + '</div></div>';
+    (why && !ok ? '<div class="feedback-explanation rb-why">' + why + '</div>' : '')   // right answers: just the cheer; wrong ones keep the clue + '</div><div class="rb-fb-acts">' + acts + '</div></div>';
   fb.classList.add('show');
 }
 function rbNextBtn(fn) { return '<button type="button" class="feedback-next ear-next-btn rb-next" onclick="' + (fn || 'rbNext()') + '">' + (RB.i + 1 >= RB.qs.length ? 'FINISH →' : 'NEXT →') + '</button>'; }
@@ -14878,7 +14891,7 @@ function rbFeedback(ok, title, why) {
   rbShowFb(ok, title, why, rbNextBtn());
 }
 window.rbNext = function () { RB.i++; rbShowQ(); };
-const RB_OK = ['Nice!', 'You got it!', 'Locked in!', 'Yes!', 'Great ears!'];
+const RB_OK = ['Nice!', 'You got it!', 'Great job!', 'Yes!', 'Great ears!'];
 const RB_NO = ['Not quite — that\'s how we learn.', 'Close! Listen again.', 'Almost! Mistakes are part of it.'];
 
 // 1 · FLASH CARDS
@@ -14896,7 +14909,7 @@ window.rbFlip = function () {
   el.classList.add('flipped');
   el.innerHTML = '<div class="rb-flip-back"><div class="rb-staff rb-flip-mini">' + rbSVG([c.id], { pfx: 'rbf' }) + '</div><div class="rb-flip-info">' +
     '<div class="rb-flip-name">' + c.name + '</div>' +
-    '<div class="rb-flip-row"><b>' + c.beats + (c.beats === 1 ? ' beat' : ' beats') + '</b> · count <b>' + c.count + '</b> · say <b>“' + c.word + '”</b></div>' +
+    '<div class="rb-flip-row"><b>' + c.beats + (c.beats === 1 ? ' beat' : ' beats') + '</b> · count <b>' + c.count + '</b></div>' +
     '<div class="rb-flip-plain">' + c.plain + '</div></div></div>';
   rbFlashHear();
   const fb = document.getElementById('rb-fb');
@@ -15217,7 +15230,7 @@ function rbFinish() {
   }
   rbSyncProg(); try { buildCarousel(); } catch (e) {}   // landing shows the new ✓ on return
   const after = rbUnlocked();
-  const title = acc >= 95 ? 'Perfect run! 🎉' : acc >= RB_UNLOCK ? 'Locked in! 🎉' : acc >= 60 ? 'Getting there!' : 'Good practice!';
+  const title = acc >= 95 ? 'Perfect run! 🎉' : acc >= RB_UNLOCK ? 'Great job! 🎉' : acc >= 60 ? 'Getting there!' : 'Good practice!';
   let h = '<div class="rb-end"><div class="ear-prompt">' + title + '</div>' +
     '<div class="rb-end-stats"><span>✓ ' + RB.correct + ' of ' + RB.scored + '</span><span>' + acc + '%</span>' + (speed ? '<span>⚡ next time: ' + speed + ' BPM</span>' : '') + '</div>';
   if (after > before) h += '<div class="rb-unlock">🔓 LEVEL ' + after + ' UNLOCKED — ' + rbTierText(after) + '</div>';
@@ -25251,7 +25264,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.15f'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.15j'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
@@ -31520,16 +31533,16 @@ const NOTATION_BASS = [
 // notehead: 'normal' (filled), 'x' (cymbals/hihat), 'xOpen' (open hihat)
 // stem: 'up' or 'down' (purely for visual convention)
 const NOTATION_DRUM = [
-  { id: 'dr_kick',      label: 'Bass Drum (Kick)', staffPos: -5, notehead: 'normal', stem: 'down', mnemonic: 'Just below the bottom line, stems down.' },
+  { id: 'dr_kick',      label: 'Bass Drum (Kick)', staffPos: -3, notehead: 'normal', stem: 'down', mnemonic: 'Bottom space of the staff, stems down.' },
   { id: 'dr_snare',     label: 'Snare Drum',       staffPos:  1, notehead: 'normal', stem: 'up',   mnemonic: '3rd space, the backbone of the groove.' },
-  { id: 'dr_hihat_c',   label: 'Hi-Hat (Closed)',  staffPos:  6, notehead: 'x',      stem: 'up',   mnemonic: 'Above the staff, X notehead. Tight.' },
-  { id: 'dr_hihat_o',   label: 'Hi-Hat (Open)',    staffPos:  6, notehead: 'xOpen',  stem: 'up',   mnemonic: 'Above the staff, X with a circle. Sloshy.' },
-  { id: 'dr_hihat_f',   label: 'Hi-Hat with Foot', staffPos: -6, notehead: 'x',      stem: 'down', mnemonic: 'Below the staff, X. Stomped, not struck.' },
+  { id: 'dr_hihat_c',   label: 'Hi-Hat (Closed)',  staffPos:  5, notehead: 'x',      stem: 'up',   mnemonic: 'X sitting right on top of the top line. Tight.' },
+  { id: 'dr_hihat_o',   label: 'Hi-Hat (Open)',    staffPos:  5, notehead: 'xOpen',  stem: 'up',   mnemonic: 'Same spot as the closed hi-hat, plus a little circle. Sloshy.' },
+  { id: 'dr_hihat_f',   label: 'Hi-Hat with Foot', staffPos: -5, notehead: 'x',      stem: 'down', mnemonic: 'X just below the bottom line. Stomped, not struck.' },
   { id: 'dr_tom1',      label: 'Rack Tom 1 (High)', staffPos: 3, notehead: 'normal', stem: 'up',   mnemonic: 'Top space. Highest pitched tom.' },
   { id: 'dr_tom2',      label: 'Rack Tom 2 (Mid)',  staffPos: 2, notehead: 'normal', stem: 'up',   mnemonic: '4th line. Middle-pitched tom.' },
   { id: 'dr_floor',     label: 'Floor Tom',         staffPos: -1, notehead: 'normal', stem: 'down', mnemonic: '2nd space. The lowest tom.' },
-  { id: 'dr_crash',     label: 'Crash Cymbal',      staffPos: 5, notehead: 'x',      stem: 'up',   mnemonic: 'High above the staff, X. Explosive.' },
-  { id: 'dr_ride',      label: 'Ride Cymbal',       staffPos: 4, notehead: 'x',      stem: 'up',   mnemonic: 'Just above the top line, X. Sustained ping.' },
+  { id: 'dr_crash',     label: 'Crash Cymbal',      staffPos: 6, notehead: 'x',      stem: 'up',   mnemonic: 'X on a ledger line above the staff. Explosive.' },
+  { id: 'dr_ride',      label: 'Ride Cymbal',       staffPos: 4, notehead: 'x',      stem: 'up',   mnemonic: 'X right on the top line. Sustained ping.' },
 ];
 
 // Rhythm symbols — the rendererKind tells the SVG renderer which symbol to draw.
