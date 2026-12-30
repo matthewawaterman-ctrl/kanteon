@@ -14887,7 +14887,8 @@ function rbShowFb(ok, title, why, acts) {
   body.classList.add('rb-answered');
   const sb = body.querySelector('.rb-score'); if (sb && sb.nextElementSibling !== fb) sb.after(fb);
   fb.innerHTML = '<div class="rb-fb-row"><div class="rb-fb-txt"><div class="feedback-result rb-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '↻ ') + title + '</div>' +
-    (why && !ok ? '<div class="feedback-explanation rb-why">' + why + '</div>' : '')   // right answers: just the cheer; wrong ones keep the clue + '</div><div class="rb-fb-acts">' + acts + '</div></div>';
+    (why && !ok ? '<div class="feedback-explanation rb-why">' + why + '</div>' : '') +   /* right answers: just the cheer; wrong ones keep the clue */
+    '</div><div class="rb-fb-acts">' + acts + '</div></div>';
   fb.classList.add('show');
 }
 function rbNextBtn(fn) { return '<button type="button" class="feedback-next ear-next-btn rb-next" onclick="' + (fn || 'rbNext()') + '">' + (RB.i + 1 >= RB.qs.length ? 'FINISH →' : 'NEXT →') + '</button>'; }
@@ -25268,7 +25269,7 @@ function klSyncDelay() {
   return auto + (klAudioOffsetMs / 1000);
 }
 let klDrummerAnim = true; // DEV: toggle the drummer animation to A/B test sync impact
-const KL_BUILD_TAG = '2026.12.26a'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
+const KL_BUILD_TAG = '2026.12.30a'; // format: YYYY.MM.DD + letter (a = first build that day, then b, c…). Bump every ship.
 
 // ── GLOBAL SCALE STAGE (b31-166 prototype) ─────────────────────────────────
 // Scales the whole Story screen (#kidlab) as one fixed-design 1280x800 block to
